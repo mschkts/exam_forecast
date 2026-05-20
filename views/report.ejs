@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт - Прогноз успеваемости (НГТУ)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-size: 24px; }
+        .user-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        .user-name { font-weight: bold; }
+        .user-group {
+            background: rgba(255,255,255,0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-2px);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px; }
+        .nav-links { margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav-links a {
+            background: white; 
+            color: #667eea; 
+            padding: 12px 24px;
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            background: #f8f9ff;
+        }
+        .filter-form {
+            background: white; 
+            padding: 20px; 
+            border-radius: 15px;
+            margin-bottom: 30px; 
+            display: flex; 
+            gap: 15px; 
+            align-items: flex-end;
+            flex-wrap: wrap;
+            transition: all 0.3s ease;
+        }
+        .filter-form:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .filter-form .form-group { flex: 1; min-width: 120px; }
+        .filter-form label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .filter-form input {
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd;
+            border-radius: 8px; 
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        .filter-form input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+        .filter-form button {
+            background: #667eea; 
+            color: white; 
+            border: none;
+            padding: 10px 30px; 
+            border-radius: 8px; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-form button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        .session-card {
+            background: white; 
+            border-radius: 15px; 
+            padding: 20px;
+            margin-bottom: 20px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+        .session-header {
+            font-size: 20px; 
+            font-weight: bold; 
+            color: #667eea;
+            margin-bottom: 15px; 
+            padding-bottom: 10px; 
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .grades-table { width: 100%; border-collapse: collapse; }
+        .grades-table th, .grades-table td {
+            padding: 10px; 
+            text-align: left; 
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .grades-table tr:hover td {
+            background: #f7fafc;
+        }
+        .grades-table th { background: #f7fafc; color: #4a5568; }
+        .score-badge {
+            display: inline-block; 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .score-badge:hover {
+            transform: scale(1.05);
+        }
+        .score-high { background: #c6f6d5; color: #22543d; }
+        .score-mid { background: #feebc8; color: #7b341e; }
+        .score-low { background: #fed7d7; color: #742a2a; }
+        .session-avg { margin-top: 15px; text-align: right; font-weight: bold; }
+        .print-btn {
+            background: #48bb78; 
+            color: white; 
+            border: none;
+            padding: 12px 24px; 
+            border-radius: 8px; 
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        .print-btn:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        @media print {
+            .header, .nav-links, .filter-form, .print-btn, .logout-btn { display: none; }
+            .session-card { break-inside: avoid; }
+        }
+        .empty-state {
+            background: white; 
+            padding: 40px; 
+            text-align: center; 
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 НГТУ - Отчёт по успеваемости</h1>
+        <div class="user-info">
+            <span class="user-name">👤 <%= user.full_name || user.username %></span>
+            <% if (user.group_name && user.group_name !== 'null') { %>
+                <span class="user-group">📚 Группа: <%= user.group_name %></span>
+            <% } %>
+            <a href="/logout" class="logout-btn">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="nav-links">
+            <a href="/dashboard">📊 Дашборд</a>
+            <a href="/report">📄 Отчёты</a>
+        </div>
+        
+        <div class="filter-form">
+            <form method="GET" action="/report" style="display: flex; gap: 15px; width: 100%; flex-wrap: wrap;">
+                <div class="form-group">
+                    <label>📅 С (год)</label>
+                    <input type="number" name="year_from" value="<%= year_from %>" min="2000" max="2030" placeholder="Все">
+                </div>
+                <div class="form-group">
+                    <label>📅 По (год)</label>
+                    <input type="number" name="year_to" value="<%= year_to %>" min="2000" max="2030" placeholder="Все">
+                </div>
+                <button type="submit">🔍 Показать</button>
+            </form>
+        </div>
+        
+        <% if (year_from && year_to) { %>
+            <h2>📊 Результаты за <%= year_from %> - <%= year_to %> гг.</h2>
+        <% } else { %>
+            <h2>📊 Все результаты</h2>
+        <% } %>
+        
+        <% if (sessions.length > 0) { 
+            let totalScores = 0;
+            let totalCount = 0;
+        %>
+            <% sessions.forEach(session => { 
+                const sessionAvg = session.grades && session.grades.length > 0 ? 
+                    Math.round(session.grades.reduce((sum, g) => sum + g.score, 0) / session.grades.length) : 0;
+                if (session.grades) {
+                    totalScores += session.grades.reduce((sum, g) => sum + g.score, 0);
+                    totalCount += session.grades.length;
+                }
+            %>
+                <div class="session-card">
+                    <div class="session-header">
+                        📚 <%= session.semester %> семестр, <%= session.year %> год
+                    </div>
+                    <table class="grades-table">
+                        <thead>
+                            <tr><th>Дисциплина</th><th>Рейтинговые баллы</th><th>Оценка ECTS</th><th>Традиционная</th></tr>
+                        </thead>
+                        <tbody>
+                            <% session.grades.forEach(grade => {
+                                let scoreClass = '';
+                                let ects = '';
+                                let traditional = '';
+                                if (grade.score >= 90) { scoreClass = 'score-high'; ects = 'A- / A / A+'; traditional = 'Отлично'; }
+                                else if (grade.score >= 75) { scoreClass = 'score-high'; ects = 'B- / B / B+'; traditional = 'Хорошо'; }
+                                else if (grade.score >= 60) { scoreClass = 'score-mid'; ects = 'C- / C / C+'; traditional = 'Удовлетворительно'; }
+                                else if (grade.score >= 50) { scoreClass = 'score-mid'; ects = 'E'; traditional = 'Неудовлетворительно (пересдача)'; }
+                                else { scoreClass = 'score-low'; ects = 'F / FX'; traditional = 'Неудовлетворительно'; }
+                            %>
+                                <tr>
+                                    <td><%= grade.subject_name %></td>
+                                    <td><span class="score-badge <%= scoreClass %>"><%= grade.score %></span></td>
+                                    <td><%= ects %></td>
+                                    <td><%= traditional %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                    <div class="session-avg">
+                        📈 Средний балл за сессию: <strong><%= sessionAvg %></strong> / 100
+                    </div>
+                </div>
+            <% }) %>
+            
+            <% if (totalCount > 0) { 
+                const overallAvg = Math.round(totalScores / totalCount);
+            %>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 15px; text-align: center; margin-top: 20px;">
+                    <h3>📊 ИТОГОВАЯ СТАТИСТИКА ЗА ПЕРИОД</h3>
+                    <p style="font-size: 28px; margin: 10px 0;"><%= overallAvg %> / 100 баллов</p>
+                    <p>📚 Всего дисциплин: <%= totalCount %></p>
+                    <p>📋 Всего сессий: <%= sessions.length %></p>
+                </div>
+            <% } %>
+        <% } else { %>
+            <div class="empty-state">
+                <p>📭 Нет данных за выбранный период</p>
+            </div>
+        <% } %>
+        
+        <button class="print-btn" onclick="window.print()">🖨 Распечатать отчёт</button>
+    </div>
+</body>
+</html>

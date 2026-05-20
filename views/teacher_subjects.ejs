@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дисциплины - Преподаватель</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-size: 24px; }
+        .user-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-2px);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px; }
+        .nav-links { margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav-links a {
+            background: white;
+            color: #667eea;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            background: #f8f9ff;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+        .card h3 { color: #667eea; margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        .subject-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        .subject-item:hover {
+            background: #f7fafc;
+            transform: translateX(5px);
+        }
+        .subject-name { font-size: 16px; font-weight: 500; }
+        .subject-stats { text-align: right; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .badge-high { background: #c6f6d5; color: #22543d; }
+        .badge-mid { background: #feebc8; color: #7b341e; }
+        .badge-low { background: #fed7d7; color: #742a2a; }
+        .export-btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        .export-btn:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Рейтинг дисциплин</h1>
+        <div class="user-info">
+            <span>👨‍🏫 <%= user.full_name || user.username %></span>
+            <a href="/logout" class="logout-btn">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="nav-links">
+            <a href="/teacher">📊 Главная</a>
+            <a href="/teacher/subjects">📚 Дисциплины</a>
+            <a href="/teacher/debtors">⚠️ Должники</a>
+        </div>
+        
+        <div class="card">
+            <h3>
+                📊 Средний балл по дисциплинам (все группы)
+                <button class="export-btn" onclick="window.location.href='/teacher/export/subjects'">📎 Экспорт CSV</button>
+            </h3>
+            <% if (subjects.length > 0) { %>
+                <% subjects.forEach(subject => { 
+                    let badgeClass = subject.avg_score >= 75 ? 'badge-high' : (subject.avg_score >= 60 ? 'badge-mid' : 'badge-low');
+                %>
+                    <div class="subject-item">
+                        <div class="subject-name"><%= subject.subject_name %></div>
+                        <div class="subject-stats">
+                            <span class="badge <%= badgeClass %>">
+                                Средний: <%= Math.round(subject.avg_score) %>
+                            </span>
+                            <span style="margin-left: 15px; font-size: 13px; color: #666;">
+                                мин: <%= Math.round(subject.min_score) %> • макс: <%= Math.round(subject.max_score) %>
+                            </span>
+                            <span style="margin-left: 15px; font-size: 13px; color: #666;">
+                                👥 <%= subject.students_count %>
+                            </span>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p style="color: #888; text-align: center;">Нет данных о дисциплинах</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

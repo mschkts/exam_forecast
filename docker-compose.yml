@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: exam-forecast
+    ports:
+      - "3000:3000"
+    volumes:
+      # Сохраняем базу данных на хосте, чтобы данные не терялись
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped

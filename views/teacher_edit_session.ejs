@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование сессии</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-size: 24px; }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .info-card {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #4a5568;
+        }
+        .info-value {
+            color: #2d3748;
+        }
+        .existing-grades {
+            margin-bottom: 25px;
+        }
+        .existing-grades h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .grade-list {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .grade-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .grade-item:last-child {
+            border-bottom: none;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+        .add-grade-row {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        .add-grade-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        .btn-add {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-add:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+        .btn-save {
+            width: 100%;
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-save:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+        .btn-cancel {
+            display: inline-block;
+            width: 100%;
+            background: #a0aec0;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        .btn-cancel:hover {
+            background: #718096;
+            transform: translateY(-2px);
+        }
+        .success {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .subjects-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .subjects-list li {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin: 3px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 НГТУ - Преподавательская панель</h1>
+        <div class="user-info">
+            <span>👨‍🏫 <%= user.full_name || user.username %></span>
+            <a href="/logout" class="logout-btn">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2>✏️ Редактирование сессии</h2>
+        
+        <div class="info-card">
+            <div class="info-row">
+                <span class="info-label">Студент:</span>
+                <span class="info-value"><%= student.full_name || student.username %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Группа:</span>
+                <span class="info-value"><%= student.group_name %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Семестр:</span>
+                <span class="info-value"><%= sessionInfo.semester %> семестр</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Год:</span>
+                <span class="info-value"><%= sessionInfo.year %></span>
+            </div>
+        </div>
+        
+        <div class="existing-grades">
+            <h3>📚 Текущие дисциплины</h3>
+            <div class="grade-list">
+                <% if (existingGrades.length > 0) { %>
+                    <% existingGrades.forEach(grade => { %>
+                        <div class="grade-item">
+                            <span><%= grade.subject_name %></span>
+                            <span><strong><%= grade.score %></strong> баллов</span>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p style="color: #888;">Нет дисциплин</p>
+                <% } %>
+            </div>
+        </div>
+        
+        <h3>➕ Добавить новую дисциплину</h3>
+        
+        <% if (success) { %>
+            <div class="success"><%= success %></div>
+        <% } %>
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+        
+        <form method="POST" action="/teacher/session/<%= sessionInfo.id %>/add-grade">
+            <div class="add-grade-row">
+                <div class="form-group">
+                    <label>Дисциплина</label>
+                    <select name="subject_name" required>
+                        <option value="">Выберите дисциплину</option>
+                        <option value="Математический анализ">Математический анализ</option>
+                        <option value="Линейная алгебра">Линейная алгебра</option>
+                        <option value="История России">История России</option>
+                        <option value="Иностранный язык">Иностранный язык</option>
+                        <option value="Информатика">Информатика</option>
+                        <option value="Программирование">Программирование</option>
+                        <option value="Основы российской государственности">Основы российской государственности</option>
+                        <option value="Дискретная математика">Дискретная математика</option>
+                        <option value="Теория вероятностей и математическая статистика">Теория вероятностей и математическая статистика</option>
+                        <option value="Физика">Физика</option>
+                        <option value="Безопасность жизнедеятельности">Безопасность жизнедеятельности</option>
+                        <option value="Основы информационной безопасности">Основы информационной безопасности</option>
+                        <option value="Теория информации">Теория информации</option>
+                        <option value="Философия">Философия</option>
+                        <option value="Электротехника">Электротехника</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Баллы (0-100)</label>
+                    <input type="number" name="score" min="0" max="100" step="1" required>
+                </div>
+                <button type="submit" class="btn-add">➕ Добавить</button>
+            </div>
+        </form>
+        
+        <a href="/teacher/group/<%= encodeURIComponent(student.group_name) %>" class="btn-cancel">← Вернуться к группе</a>
+    </div>
+</body>
+</html>

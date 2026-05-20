@@ -1,0 +1,36 @@
+📁 База данных: /home/mschkts/exam-forecast/data/exam.db
+Загружен SQL: grades/addGrade
+Загружен SQL: grades/checkGradeExists
+Загружен SQL: grades/getGradeById
+Загружен SQL: grades/getGradesBySession
+Загружен SQL: grades/getSubjectStats
+Загружен SQL: grades/updateGrade
+Загружен SQL: init
+Загружен SQL: sessions/addSession
+Загружен SQL: sessions/createWithGrades
+Загружен SQL: sessions/deleteSession
+Загружен SQL: sessions/findAllByUserId
+Загружен SQL: sessions/findByUserAndPeriod
+Загружен SQL: sessions/findByUserId
+Загружен SQL: sessions/findByUserIdFromYear
+Загружен SQL: sessions/findByUserIdToYear
+Загружен SQL: sessions/findByUserIdWithGrades
+Загружен SQL: sessions/getGroupFilters
+Загружен SQL: sessions/getSessionById
+Загружен SQL: sessions/getStudentSessionsFiltered
+Загружен SQL: sessions/getStudentSessionsWithGrades
+Загружен SQL: stats/getAllGroupsStats
+Загружен SQL: stats/getAllSubjectsStats
+Загружен SQL: stats/getDebtors
+Загружен SQL: stats/getGroupStats
+Загружен SQL: stats/getSubjectStatsByGroup
+Загружен SQL: users/createUser
+Загружен SQL: users/findById
+Загружен SQL: users/findByUsername
+Загружен SQL: users/getAllGroups
+Загружен SQL: users/getAllStudents
+Загружен SQL: users/getStudentsByGroup
+Загружен SQL: users/searchStudentsByName
+Загружен SQL: users/updateUserGroup
+Сервер запущен на http://localhost:3000
+✅ База данных уже существует, данные сохранены

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Преподаватель - Успеваемость</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-size: 24px; }
+        .user-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-2px);
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px; }
+        .nav-links { margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav-links a {
+            background: white;
+            color: #667eea;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .nav-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            background: #f8f9ff;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .group-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        .group-item:hover {
+            background: #f7fafc;
+            transform: translateX(5px);
+        }
+        .group-name { font-weight: bold; font-size: 16px; }
+        .group-stats { color: #666; font-size: 13px; margin-top: 4px; }
+        .group-avg { font-weight: bold; font-size: 18px; }
+        .score-high { color: #48bb78; }
+        .score-mid { color: #ed8936; }
+        .score-low { color: #f56565; }
+        .subject-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .badge-success { background: #c6f6d5; color: #22543d; }
+        .badge-warning { background: #feebc8; color: #7b341e; }
+        .badge-danger { background: #fed7d7; color: #c53030; }
+        .student-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+        }
+        .student-row:hover {
+            background: #f7fafc;
+            transform: translateX(3px);
+        }
+        .export-btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+        .export-btn:hover {
+            background: #38a169;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 НГТУ - Преподавательская панель</h1>
+        <div class="user-info">
+            <span>👨‍🏫 <%= user.full_name || user.username %></span>
+            <a href="/logout" class="logout-btn">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="nav-links">
+            <a href="/teacher">📊 Главная</a>
+            <a href="/teacher/subjects">📚 Дисциплины</a>
+            <a href="/teacher/debtors">⚠️ Должники</a>
+        </div>
+        
+        <div class="stats-grid">
+            <!-- Группы -->
+            <div class="card">
+                <h3>
+                    📊 Группы
+                    <button class="export-btn" onclick="window.location.href='/teacher/export/groups'">📎 CSV</button>
+                </h3>
+                <% if (groupStats.length > 0) { %>
+                    <% groupStats.forEach(function(group) { 
+                        var avgClass = group.group_avg_score >= 75 ? 'score-high' : (group.group_avg_score >= 60 ? 'score-mid' : 'score-low');
+                    %>
+                        <div class="group-item" onclick="window.location.href='/teacher/group/<%= encodeURIComponent(group.group_name) %>'">
+                            <div>
+                                <div class="group-name"><%= group.group_name %></div>
+                                <div class="group-stats"><%= group.students_count %> студ.</div>
+                            </div>
+                            <div class="group-avg <%= avgClass %>">
+                                <%= Math.round(group.group_avg_score) %>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <p style="color: #888;">Нет групп</p>
+                <% } %>
+            </div>
+            
+            <!-- Рейтинг дисциплин -->
+            <div class="card">
+                <h3>
+                    📈 Рейтинг дисциплин
+                    <button class="export-btn" onclick="window.location.href='/teacher/export/subjects'">📎 CSV</button>
+                </h3>
+                <div style="max-height: 300px; overflow-y: auto;">
+                    <% if (allSubjectsStats.length > 0) { %>
+                        <% allSubjectsStats.slice(0, 8).forEach(function(subject) { 
+                            var badgeClass = subject.avg_score >= 75 ? 'badge-success' : (subject.avg_score >= 60 ? 'badge-warning' : 'badge-danger');
+                        %>
+                            <div class="subject-row">
+                                <span><%= subject.subject_name %></span>
+                                <span class="badge <%= badgeClass %>"><%= Math.round(subject.avg_score) %></span>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p style="color: #888;">Нет данных</p>
+                    <% } %>
+                </div>
+            </div>
+            
+            <!-- Топ студентов -->
+            <div class="card">
+                <h3>
+                    🎓 Лучшие студенты
+                    <button class="export-btn" onclick="window.location.href='/teacher/export/students'">📎 CSV</button>
+                </h3>
+                <div style="max-height: 300px; overflow-y: auto;">
+                    <% if (students.length > 0) { %>
+                        <% var sortedStudents = students.slice().sort(function(a,b) { return (b.avg_score || 0) - (a.avg_score || 0); });
+                           for (var i = 0; i < Math.min(5, sortedStudents.length); i++) { 
+                               var student = sortedStudents[i];
+                        %>
+                            <div class="student-row">
+                                <span><%= student.full_name || student.username %></span>
+                                <span class="badge badge-success"><%= student.avg_score ? Math.round(student.avg_score) : 0 %></span>
+                            </div>
+                        <% } %>
+                    <% } else { %>
+                        <p style="color: #888;">Нет студентов</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

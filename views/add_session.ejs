@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление сессии - Прогноз успеваемости</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-size: 24px; }
+        .user-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        .user-name { font-weight: bold; }
+        .user-group {
+            background: rgba(255,255,255,0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .container:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        h2 { color: #667eea; margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+        .subjects-container { margin: 20px 0; max-height: 400px; overflow-y: auto; }
+        .subject-row {
+            background: #f7fafc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            transition: all 0.2s ease;
+        }
+        .subject-row:hover {
+            background: #f0f2f5;
+            transform: translateX(3px);
+        }
+        .subject-row .form-group { flex: 1; margin-bottom: 0; }
+        .remove-subject {
+            background: #f56565;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .remove-subject:hover {
+            background: #e53e3e;
+            transform: scale(1.05);
+        }
+        .add-subject {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        .add-subject:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+        button[type="submit"] {
+            width: 100%;
+            background: #48bb78;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        button[type="submit"]:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .cancel-btn {
+            display: inline-block;
+            background: #a0aec0;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .cancel-btn:hover {
+            background: #718096;
+            transform: translateY(-2px);
+        }
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .header { flex-direction: column; text-align: center; }
+            .subject-row { flex-direction: column; gap: 10px; }
+            .subject-row .form-group { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 НГТУ - Система прогнозирования успеваемости</h1>
+        <div class="user-info">
+            <span class="user-name">👤 <%= user.full_name || user.username %></span>
+            <% if (user.group_name && user.group_name !== 'null') { %>
+                <span class="user-group">📚 Группа: <%= user.group_name %></span>
+            <% } %>
+            <a href="/logout" class="logout-btn">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2>➕ Добавление результатов сессии</h2>
+        
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+        
+        <form method="POST" action="/add-session" id="sessionForm">
+            <div class="form-group">
+                <label>Семестр</label>
+                <input type="number" name="semester" min="1" max="8" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Год</label>
+                <input type="number" name="year" min="2020" max="2030" required>
+            </div>
+            
+            <div class="subjects-container" id="subjectsContainer">
+                <label>Дисциплины и рейтинговые баллы (0-100)</label>
+                <div id="subjectsList">
+                    <div class="subject-row">
+                        <div class="form-group" style="flex:2">
+                            <select name="subjects[0][name]" class="subject-select" required>
+                                <option value="">Выберите дисциплину</option>
+                                <option value="Математический анализ">Математический анализ</option>
+                                <option value="Линейная алгебра">Линейная алгебра</option>
+                                <option value="История России">История России</option>
+                                <option value="Иностранный язык">Иностранный язык</option>
+                                <option value="Информатика">Информатика</option>
+                                <option value="Программирование">Программирование</option>
+                                <option value="Основы российской государственности">Основы российской государственности</option>
+                                <option value="Дискретная математика">Дискретная математика</option>
+                                <option value="Теория вероятностей и математическая статистика">Теория вероятностей и математическая статистика</option>
+                                <option value="Физика">Физика</option>
+                                <option value="Безопасность жизнедеятельности">Безопасность жизнедеятельности</option>
+                                <option value="Основы информационной безопасности">Основы информационной безопасности</option>
+                                <option value="Теория информации">Теория информации</option>
+                                <option value="Философия">Философия</option>
+                                <option value="Электротехника">Электротехника</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex:1">
+                            <input type="number" name="subjects[0][score]" placeholder="Баллы (0-100)" min="0" max="100" step="1" required>
+                        </div>
+                        <button type="button" class="remove-subject" onclick="removeSubject(this)">🗑</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="add-subject" onclick="addSubject()">+ Добавить дисциплину</button>
+            
+            <button type="submit">💾 Сохранить сессию</button>
+            <a href="/dashboard" class="cancel-btn" style="display:block; text-align:center">Отмена</a>
+        </form>
+    </div>
+    
+    <script>
+        let subjectCount = 1;
+        
+        const subjectsList = [
+            "Математический анализ", "Линейная алгебра", "История России", 
+            "Иностранный язык", "Информатика", "Программирование", 
+            "Основы российской государственности", "Дискретная математика", 
+            "Теория вероятностей и математическая статистика", "Физика", 
+            "Безопасность жизнедеятельности", "Основы информационной безопасности", 
+            "Теория информации", "Философия", "Электротехника"
+        ];
+        
+        function addSubject() {
+            const container = document.getElementById('subjectsList');
+            const newRow = document.createElement('div');
+            newRow.className = 'subject-row';
+            
+            let optionsHtml = '<option value="">Выберите дисциплину</option>';
+            subjectsList.forEach(subj => {
+                optionsHtml += `<option value="${subj}">${subj}</option>`;
+            });
+            
+            newRow.innerHTML = `
+                <div class="form-group" style="flex:2">
+                    <select name="subjects[${subjectCount}][name]" class="subject-select" required>
+                        ${optionsHtml}
+                    </select>
+                </div>
+                <div class="form-group" style="flex:1">
+                    <input type="number" name="subjects[${subjectCount}][score]" placeholder="Баллы (0-100)" min="0" max="100" step="1" required>
+                </div>
+                <button type="button" class="remove-subject" onclick="removeSubject(this)">🗑</button>
+            `;
+            container.appendChild(newRow);
+            subjectCount++;
+        }
+        
+        function removeSubject(btn) {
+            const row = btn.parentElement;
+            if (document.querySelectorAll('.subject-row').length > 1) {
+                row.remove();
+            } else {
+                alert('Должна быть хотя бы одна дисциплина');
+            }
+        }
+    </script>
+</body>
+</html>

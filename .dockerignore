@@ -1,0 +1,9 @@
+node_modules
+exam.db
+.git
+.gitignore
+*.log
+.DS_Store
+.env
+.vscode
+.idea

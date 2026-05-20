@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Группа <%= groupName %> - Успеваемость</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-size: 24px; }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-2px);
+        }
+        .container { max-width: 1300px; margin: 0 auto; padding: 30px; }
+        .nav-links {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            background: white;
+            color: #667eea;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            background: #f8f9ff;
+        }
+        .back-btn {
+            background: #a0aec0;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            background: #718096;
+            transform: translateY(-2px);
+        }
+        .filters-bar {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .search-left {
+            flex: 2;
+            min-width: 250px;
+        }
+        .search-left label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .search-input-wrapper {
+            position: relative;
+        }
+        .search-input-wrapper input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .search-input-wrapper input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            margin-top: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 100;
+            display: none;
+        }
+        .search-result-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #edf2f7;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-result-item:hover { background: #f7fafc; }
+        .search-result-item strong { color: #667eea; }
+        .filters-right {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .filter-item label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 13px;
+        }
+        .filter-item select {
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            background: white;
+            min-width: 130px;
+            cursor: pointer;
+        }
+        .filter-item select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-apply {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-apply:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        .btn-clear {
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-clear:hover {
+            background: #cbd5e0;
+            transform: translateY(-2px);
+        }
+        h2 {
+            margin: 20px 0;
+            color: #2d3748;
+            font-size: 22px;
+        }
+        .student-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+        .student-header {
+            background: #f8fafc;
+            padding: 18px 25px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .student-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        .student-name span {
+            font-size: 14px;
+            font-weight: normal;
+            color: #718096;
+            margin-left: 8px;
+        }
+        .student-avg {
+            font-size: 15px;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 30px;
+        }
+        .score-high { background: #c6f6d5; color: #22543d; }
+        .score-mid { background: #feebc8; color: #7b341e; }
+        .score-low { background: #fed7d7; color: #742a2a; }
+        .student-content { padding: 20px 25px; }
+        .session-block {
+            background: #fafbfc;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border: 1px solid #edf2f7;
+        }
+        .session-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #4a5568;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .edit-session-link {
+            text-decoration: none;
+            color: #ed8936;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .edit-session-link:hover {
+            color: #dd6b20;
+            transform: scale(1.05);
+        }
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .grade-item {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        .grade-item:hover {
+            background: #f7fafc;
+            transform: translateX(3px);
+        }
+        .grade-subject { font-weight: 500; color: #2d3748; }
+        .grade-score {
+            font-weight: bold;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .grade-high { background: #c6f6d5; color: #22543d; }
+        .grade-mid { background: #feebc8; color: #7b341e; }
+        .grade-low { background: #fed7d7; color: #742a2a; }
+        .edit-link {
+            margin-left: 8px;
+            text-decoration: none;
+            color: #667eea;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .edit-link:hover {
+            color: #5a67d8;
+            transform: scale(1.05);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #a0aec0;
+            background: white;
+            border-radius: 20px;
+        }
+        .highlight {
+            animation: highlight 1.5s ease-out;
+            border: 2px solid #667eea !important;
+        }
+        @keyframes highlight {
+            0% { box-shadow: 0 0 0 0 rgba(102,126,234,0.5); border-color: #667eea; }
+            70% { box-shadow: 0 0 0 8px rgba(102,126,234,0); border-color: #667eea; }
+            100% { box-shadow: none; border-color: transparent; }
+        }
+        @media (max-width: 900px) {
+            .filters-bar { flex-direction: column; align-items: stretch; }
+            .filters-right { flex-wrap: wrap; }
+            .grades-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 НГТУ - Группа <%= groupName %></h1>
+        <div class="user-info">
+            <span>👨‍🏫 преподаватель</span>
+            <a href="/logout" class="logout-btn">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="nav-links">
+            <a href="/teacher">📊 Главная</a>
+            <a href="/teacher/subjects">📚 Дисциплины</a>
+            <a href="/teacher/debtors">⚠️ Должники</a>
+        </div>
+        
+        <button class="back-btn" onclick="window.location.href='/teacher'">← Назад к списку групп</button>
+        
+        <div class="filters-bar">
+            <div class="search-left">
+                <label>🔎 Поиск студента по ФИО</label>
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" placeholder="Введите фамилию..." autocomplete="off">
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+            </div>
+            
+            <div class="filters-right">
+                <div class="filter-item">
+                    <label>📅 Семестр</label>
+                    <select id="semesterFilter">
+                        <option value="">Все семестры</option>
+                        <option value="1" <%= filterSemester === 1 ? 'selected' : '' %>>1 семестр</option>
+                        <option value="2" <%= filterSemester === 2 ? 'selected' : '' %>>2 семестр</option>
+                        <option value="3" <%= filterSemester === 3 ? 'selected' : '' %>>3 семестр</option>
+                        <option value="4" <%= filterSemester === 4 ? 'selected' : '' %>>4 семестр</option>
+                        <option value="5" <%= filterSemester === 5 ? 'selected' : '' %>>5 семестр</option>
+                        <option value="6" <%= filterSemester === 6 ? 'selected' : '' %>>6 семестр</option>
+                        <option value="7" <%= filterSemester === 7 ? 'selected' : '' %>>7 семестр</option>
+                        <option value="8" <%= filterSemester === 8 ? 'selected' : '' %>>8 семестр</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>📅 Год</label>
+                    <select id="yearFilter">
+                        <option value="">Все годы</option>
+                        <% if (availableFilters && availableFilters.length > 0) { %>
+                            <% availableFilters.forEach(function(f) { %>
+                                <option value="<%= f.year %>" <%= filterYear === f.year ? 'selected' : '' %>><%= f.year %></option>
+                            <% }); %>
+                        <% } %>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+                <div class="filter-buttons">
+                    <button class="btn-apply" onclick="applyFilter()">🔍 Применить</button>
+                    <button class="btn-clear" onclick="clearFilter()">🗑 Сбросить все</button>
+                </div>
+            </div>
+        </div>
+        
+        <h2>📚 Студенты группы <%= groupName %></h2>
+        
+        <div id="studentsContainer">
+            <% if (students.length > 0) { %>
+                <% students.forEach(function(student) { 
+                    var avgClass = student.avg_score >= 75 ? 'score-high' : (student.avg_score >= 60 ? 'score-mid' : 'score-low');
+                %>
+                    <div class="student-card" data-student-id="<%= student.id %>">
+                        <div class="student-header">
+                            <div class="student-name">
+                                👨‍🎓 <%= student.full_name || student.username %>
+                                <span>(<%= student.group_name %>)</span>
+                            </div>
+                            <div class="student-avg <%= avgClass %>">
+                                📊 Средний балл: <strong><%= student.avg_score ? Math.round(student.avg_score) : 0 %></strong> / 100
+                            </div>
+                        </div>
+                        <div class="student-content">
+                            <% if (student.sessions && student.sessions.length > 0) { %>
+                                <% student.sessions.forEach(function(session) { %>
+                                    <div class="session-block">
+                                        <div class="session-title">
+                                            <span>📖 <%= session.semester %> семестр, <%= session.year %> год</span>
+                                            <a href="/teacher/session/<%= session.id %>" class="edit-session-link" title="Добавить предметы">✏️</a>
+                                        </div>
+                                        <div class="grades-grid">
+                                            <% session.grades.forEach(function(grade) { 
+                                                var gradeClass = grade.score >= 75 ? 'grade-high' : (grade.score >= 60 ? 'grade-mid' : 'grade-low');
+                                            %>
+                                                <div class="grade-item">
+                                                    <span class="grade-subject"><%= grade.name %></span>
+                                                    <span class="grade-score <%= gradeClass %>"><%= grade.score %> баллов</span>
+                                                    <a href="/teacher/grade/<%= grade.id %>" class="edit-link" title="Редактировать оценку">✏️</a>
+                                                </div>
+                                            <% }); %>
+                                        </div>
+                                    </div>
+                                <% }); %>
+                            <% } else { %>
+                                <div class="empty-state">📭 Нет данных об оценках за выбранный период</div>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="empty-state">📭 Нет студентов в этой группе</div>
+            <% } %>
+        </div>
+    </div>
+    
+    <script>
+        function applyFilter() {
+            const semester = document.getElementById('semesterFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            let url = '/teacher/group/<%= encodeURIComponent(groupName) %>';
+            const params = [];
+            if (semester && semester !== '') params.push('semester=' + semester);
+            if (year && year !== '') params.push('year=' + year);
+            if (params.length > 0) url += '?' + params.join('&');
+            window.location.href = url;
+        }
+        
+        function clearFilter() {
+            document.getElementById('semesterFilter').value = '';
+            document.getElementById('yearFilter').value = '';
+            window.location.href = '/teacher/group/<%= encodeURIComponent(groupName) %>';
+        }
+        
+        let searchTimeout;
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        
+        function searchStudents() {
+            clearTimeout(searchTimeout);
+            const query = searchInput.value.trim();
+            if (query.length < 2) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`/teacher/search?q=${encodeURIComponent(query)}`);
+                    const students = await response.json();
+                    if (students.length > 0) {
+                        searchResults.innerHTML = students.map(function(s) {
+                            return '<div class="search-result-item" onclick="goToStudent(' + s.id + ', \'' + (s.full_name || s.username).replace(/'/g, "\\'") + '\')">' +
+                                '<strong>' + (s.full_name || s.username) + '</strong>' +
+                                '<span style="color:#718096"> (' + (s.group_name || 'без группы') + ')</span>' +
+                                '<span style="float:right; color:#667eea">' + (s.avg_score ? Math.round(s.avg_score) : 0) + ' баллов</span>' +
+                                '</div>';
+                        }).join('');
+                        searchResults.style.display = 'block';
+                    } else {
+                        searchResults.innerHTML = '<div class="search-result-item" style="color:#888;">❌ Ничего не найдено</div>';
+                        searchResults.style.display = 'block';
+                    }
+                } catch(err) {
+                    console.error(err);
+                }
+            }, 300);
+        }
+        
+        function goToStudent(studentId, studentName) {
+            const studentCard = document.querySelector('.student-card[data-student-id="' + studentId + '"]');
+            if (studentCard) {
+                studentCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                studentCard.classList.add('highlight');
+                setTimeout(function() {
+                    studentCard.classList.remove('highlight');
+                }, 2000);
+            } else {
+                alert('Студент "' + studentName + '" не найден в текущей группе или не соответствует фильтрам');
+            }
+            searchResults.style.display = 'none';
+            searchInput.value = '';
+        }
+        
+        searchInput.addEventListener('input', searchStudents);
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
