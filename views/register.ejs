@@ -3,85 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Регистрация - Прогноз успеваемости</title>
+    <title>Регистрация - Прогноз успеваемости НГТУ НЭТИ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0F1D3A;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
         .container {
             background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 50px 40px;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
+            border-top: 5px solid #E8B944;
         }
-        h1 { text-align: center; color: #333; margin-bottom: 30px; }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 5px; color: #555; font-weight: bold; }
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: #1B2A4A;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #E8B944;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        h1 {
+            text-align: center;
+            color: #1B2A4A;
+            font-size: 26px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .subtitle {
+            text-align: center;
+            color: #6B7280;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .form-group { margin-bottom: 18px; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #1B2A4A;
+            font-weight: 600;
+            font-size: 13px;
+        }
         input, select {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 12px 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.2s;
+            background: white;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #E8B944;
+            box-shadow: 0 0 0 3px rgba(232,185,68,0.15);
         }
         button {
             width: 100%;
-            padding: 12px;
-            background: #667eea;
+            padding: 14px;
+            background: #1B2A4A;
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
         }
-        button:hover { background: #5a67d8; }
+        button:hover {
+            background: #0F1D3A;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(27,42,74,0.3);
+        }
         .error {
-            background: #fed7d7;
-            color: #c53030;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            background: #FEF2F2;
+            color: #DC2626;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 18px;
             text-align: center;
+            font-size: 14px;
+            border-left: 4px solid #DC2626;
         }
         .login-link {
             text-align: center;
             margin-top: 20px;
-            color: #666;
+            color: #6B7280;
+            font-size: 14px;
         }
-        .login-link a { color: #667eea; text-decoration: none; }
+        .login-link a {
+            color: #E8B944;
+            text-decoration: none;
+            font-weight: 700;
+        }
         .login-link a:hover { text-decoration: underline; }
         .hint {
             font-size: 12px;
-            color: #888;
-            margin-top: 5px;
+            color: #9CA3AF;
+            margin-top: 4px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📝 Регистрация</h1>
+        <div class="logo">
+            <div class="logo-icon">Н</div>
+        </div>
+        <h1>Регистрация</h1>
+        <p class="subtitle">Создайте аккаунт для доступа к системе</p>
+        
         <% if (error) { %>
             <div class="error"><%= error %></div>
         <% } %>
+        
         <form method="POST" action="/register">
             <div class="form-group">
-                <label>ФИО</label>
-                <input type="text" name="full_name" required>
-                <div class="hint">Введите ваши фамилию, имя и отчество</div>
+                <label>ФИО (полностью)</label>
+                <input type="text" name="full_name" placeholder="Иванов Иван Иванович" required>
             </div>
             <div class="form-group">
                 <label>Имя пользователя (логин)</label>
-                <input type="text" name="username" required>
-                <div class="hint">Латинские буквы, цифры, без пробелов</div>
+                <input type="text" name="username" placeholder="ivanov.ii" required>
             </div>
             <div class="form-group">
                 <label>Пароль</label>
@@ -99,12 +162,13 @@
                 </select>
             </div>
             <div class="form-group" id="groupField">
-                <label>Группа </label>
-                <input type="text" name="group_name" placeholder="Например: АВ-123">
+                <label>Группа (для студентов)</label>
+                <input type="text" name="group_name" placeholder="Например: АБс-425">
                 <div class="hint">Укажите вашу учебную группу</div>
             </div>
             <button type="submit">Зарегистрироваться</button>
         </form>
+        
         <div class="login-link">
             Уже есть аккаунт? <a href="/login">Войти</a>
         </div>
@@ -112,13 +176,8 @@
     <script>
         const roleSelect = document.querySelector('select[name="role"]');
         const groupField = document.getElementById('groupField');
-        
         roleSelect.addEventListener('change', function() {
-            if (this.value === 'teacher') {
-                groupField.style.display = 'none';
-            } else {
-                groupField.style.display = 'block';
-            }
+            groupField.style.display = this.value === 'teacher' ? 'none' : 'block';
         });
     </script>
 </body>

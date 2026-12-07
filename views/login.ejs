@@ -3,92 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход - Прогноз успеваемости</title>
+    <title>Вход - Прогноз успеваемости НГТУ НЭТИ</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0F1D3A;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
         .container {
             background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 50px 40px;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             width: 100%;
-            max-width: 400px;
+            max-width: 440px;
+            border-top: 5px solid #E8B944;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: #1B2A4A;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #E8B944;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
         }
         h1 {
             text-align: center;
-            color: #333;
+            color: #1B2A4A;
+            font-size: 26px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .subtitle {
+            text-align: center;
+            color: #6B7280;
+            font-size: 14px;
             margin-bottom: 30px;
         }
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .form-group { margin-bottom: 22px; }
         label {
             display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1B2A4A;
+            font-weight: 600;
+            font-size: 14px;
         }
         input {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 16px;
+            padding: 13px 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #E8B944;
+            box-shadow: 0 0 0 3px rgba(232,185,68,0.15);
         }
         button {
             width: 100%;
-            padding: 12px;
-            background: #667eea;
+            padding: 14px;
+            background: #1B2A4A;
             color: white;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         button:hover {
-            background: #5a67d8;
+            background: #0F1D3A;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(27,42,74,0.3);
         }
         .error {
-            background: #fed7d7;
-            color: #c53030;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
+            background: #FEF2F2;
+            color: #DC2626;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 22px;
             text-align: center;
+            font-size: 14px;
+            border-left: 4px solid #DC2626;
         }
         .register-link {
             text-align: center;
-            margin-top: 20px;
-            color: #666;
+            margin-top: 25px;
+            color: #6B7280;
+            font-size: 14px;
         }
         .register-link a {
-            color: #667eea;
+            color: #E8B944;
             text-decoration: none;
+            font-weight: 700;
         }
         .register-link a:hover {
+            color: #D4A532;
             text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📊 Вход в систему</h1>
+        <div class="logo">
+            <div class="logo-icon">Н</div>
+        </div>
+        <h1>Вход в систему</h1>
+        <p class="subtitle">Система прогнозирования успеваемости НГТУ НЭТИ</p>
+        
         <% if (error) { %>
             <div class="error"><%= error %></div>
         <% } %>
+        
         <form method="POST" action="/login">
             <div class="form-group">
                 <label>Имя пользователя</label>
@@ -100,6 +144,7 @@
             </div>
             <button type="submit">Войти</button>
         </form>
+        
         <div class="register-link">
             Нет аккаунта? <a href="/register">Зарегистрироваться</a>
         </div>

@@ -2,177 +2,142 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Отчёт - Прогноз успеваемости (НГТУ)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёты - Прогноз успеваемости НГТУ НЭТИ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #F5F7FA; font-size: 16px; }
+        
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0F1D3A;
             color: white;
-            padding: 15px 20px;
+            padding: 0 40px;
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            height: 75px;
+            border-bottom: 3px solid #E8B944;
         }
-        .header h1 { font-size: 20px; }
-        .user-info { 
-            display: flex; 
-            align-items: center; 
-            gap: 10px;
-            background: rgba(255,255,255,0.15);
-            padding: 5px 12px;
-            border-radius: 40px;
-            font-size: 14px;
-            flex-wrap: wrap;
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: #E8B944;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #0F1D3A; font-size: 22px; font-weight: bold;
+        }
+        .header h1 { font-size: 20px; font-weight: 600; }
+        .header h1 span { color: #E8B944; }
+        .user-info { display: flex; align-items: center; gap: 15px; font-size: 16px; }
+        .user-group {
+            background: #E8B944; color: #0F1D3A;
+            padding: 5px 14px; border-radius: 20px;
+            font-size: 14px; font-weight: 700;
         }
         .logout-btn {
-            background: rgba(255,255,255,0.2);
-            padding: 6px 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: white;
-            font-size: 13px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 9px 18px; border-radius: 6px;
+            text-decoration: none; color: white; font-size: 15px;
+            transition: all 0.3s;
         }
-        .container { max-width: 100%; margin: 0 auto; padding: 15px; }
-        .nav-links { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-        .nav-links a {
-            background: white; 
-            color: #667eea; 
-            padding: 8px 16px;
-            text-decoration: none; 
-            border-radius: 8px; 
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .filter-form {
-            background: white; 
-            padding: 15px; 
-            border-radius: 15px;
-            margin-bottom: 20px; 
-            display: flex; 
-            gap: 10px; 
-            align-items: flex-end;
-            flex-wrap: wrap;
-        }
-        .filter-form .form-group { flex: 1; min-width: 100px; }
-        .filter-form label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 12px; }
-        .filter-form input {
-            width: 100%; 
-            padding: 8px; 
-            border: 1px solid #ddd;
-            border-radius: 8px; 
-            font-size: 14px;
-        }
-        .filter-form button {
-            background: #667eea; 
-            color: white; 
-            border: none;
-            padding: 8px 20px; 
-            border-radius: 8px; 
-            cursor: pointer;
-        }
+        .logout-btn:hover { background: #E8B944; color: #0F1D3A; border-color: #E8B944; }
         
-        /* Карточки для мобильных устройств вместо таблиц */
-        .session-card {
-            background: white; 
-            border-radius: 15px; 
-            padding: 15px;
-            margin-bottom: 20px; 
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px; }
+        
+        .nav-links { margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .nav-links a {
+            background: white; color: #1B2A4A; padding: 13px 26px;
+            text-decoration: none; border-radius: 6px; font-weight: 600;
+            font-size: 16px; border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #E8B944;
+            transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
+
+        .filter-form {
+            background: white; padding: 20px 28px; border-radius: 8px;
+            margin-bottom: 30px; display: flex; gap: 20px; align-items: flex-end;
+            flex-wrap: wrap; border-top: 4px solid #E8B944; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .filter-form .form-group { flex: 1; min-width: 150px; }
+        .filter-form label { display: block; margin-bottom: 8px; font-weight: 600; color: #1B2A4A; font-size: 15px; }
+        .filter-form input {
+            width: 100%; padding: 12px 15px; border: 2px solid #E5E7EB;
+            border-radius: 6px; font-size: 16px;
+        }
+        .filter-form input:focus { outline: none; border-color: #E8B944; }
+        .filter-form button {
+            background: #1B2A4A; color: white; border: none;
+            padding: 13px 30px; border-radius: 6px; cursor: pointer;
+            font-weight: 600; font-size: 16px; transition: all 0.3s;
+        }
+        .filter-form button:hover { background: #0F1D3A; transform: translateY(-2px); }
+
+        .session-card {
+            background: white; border-radius: 8px; padding: 30px;
+            margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 4px solid #E8B944;
+        }
         .session-header {
-            font-size: 18px; 
-            font-weight: bold; 
-            color: #667eea;
-            margin-bottom: 12px; 
-            padding-bottom: 8px; 
-            border-bottom: 2px solid #e0e0e0;
+            font-size: 22px; font-weight: 700; color: #1B2A4A;
+            margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #F0F2F5;
         }
         
-        /* Список оценок в виде карточек */
-        .grade-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
         .grade-card {
-            background: #f7fafc;
-            border-radius: 10px;
-            padding: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
+            background: #FAFBFC; border-radius: 6px; padding: 15px 20px;
+            margin-bottom: 10px; display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 15px;
+            border-left: 4px solid #E8B944; transition: all 0.2s;
         }
-        .grade-subject {
-            font-weight: bold;
-            font-size: 14px;
-            flex: 2;
-            min-width: 120px;
-        }
-        .grade-score {
-            font-weight: bold;
-            padding: 2px 8px;
-            border-radius: 20px;
-            font-size: 13px;
-        }
-        .grade-ects {
-            font-size: 12px;
-            color: #666;
-            flex: 1;
-        }
-        .grade-traditional {
-            font-size: 12px;
-            padding: 2px 8px;
-            border-radius: 20px;
-            background: #e2e8f0;
-        }
-        .score-high { background: #c6f6d5; color: #22543d; }
-        .score-mid { background: #feebc8; color: #7b341e; }
-        .score-low { background: #fed7d7; color: #742a2a; }
+        .grade-card:hover { transform: translateX(5px); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .grade-subject { font-weight: 600; font-size: 17px; color: #1B2A4A; flex: 2; min-width: 200px; }
+        .grade-score { font-weight: 700; padding: 6px 16px; border-radius: 20px; font-size: 16px; }
+        .grade-ects { font-weight: 600; color: #6B7280; width: 80px; text-align: center; }
+        .grade-traditional { font-weight: 600; font-size: 15px; text-align: right; width: 200px; color: #4B5563; }
+        
+        .score-high { background: #D1FAE5; color: #065F46; }
+        .score-mid { background: #FEF3C7; color: #92400E; }
+        .score-low { background: #FEE2E2; color: #991B1B; }
+        
         .session-avg {
-            margin-top: 12px;
-            text-align: right;
-            font-weight: bold;
-            padding-top: 8px;
-            border-top: 1px solid #e0e0e0;
+            margin-top: 20px; text-align: right; font-weight: 700; font-size: 18px; color: #1B2A4A;
+            padding-top: 15px; border-top: 2px solid #F0F2F5;
         }
+
         .print-btn {
-            background: #48bb78; 
-            color: white; 
-            border: none;
-            padding: 10px 20px; 
-            border-radius: 8px; 
-            cursor: pointer;
-            margin-top: 20px;
-            width: 100%;
+            background: #E8B944; color: #0F1D3A; border: none;
+            padding: 16px 32px; border-radius: 6px; cursor: pointer;
+            font-weight: 700; font-size: 16px; width: 100%; transition: all 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
         }
+        .print-btn:hover { background: #D4A532; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,185,68,0.4); }
+
         .empty-state {
-            background: white; 
-            padding: 30px; 
-            text-align: center; 
-            border-radius: 15px;
+            background: white; padding: 50px; text-align: center; border-radius: 8px;
+            color: #9CA3AF; font-size: 18px;
         }
-        @media (min-width: 768px) {
-            .grade-card {
-                flex-wrap: nowrap;
-            }
-            .grade-subject { flex: 2; }
-            .grade-score { flex: 0.5; }
-            .grade-ects { flex: 1; }
-            .grade-traditional { flex: 0.8; }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; height: auto; padding: 15px; gap: 10px; }
+            .grade-card { flex-direction: column; align-items: flex-start; }
+            .grade-traditional { text-align: left; }
         }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>🎓 Отчёт по успеваемости</h1>
+        <div class="header-left">
+            <div class="logo-icon">Н</div>
+            <h1>НГТУ НЭТИ <span>| Отчёты</span></h1>
+        </div>
         <div class="user-info">
             <span>👤 <%= user.full_name || user.username %></span>
+            <% if (user.group_name && user.group_name !== 'null') { %>
+                <span class="user-group"><%= user.group_name %></span>
+            <% } %>
             <a href="/logout" class="logout-btn">Выйти</a>
         </div>
     </div>
@@ -184,13 +149,13 @@
         </div>
         
         <div class="filter-form">
-            <form method="GET" action="/report" style="display: flex; gap: 10px; width: 100%; flex-wrap: wrap;">
+            <form method="GET" action="/report" style="display: flex; gap: 20px; width: 100%; flex-wrap: wrap;">
                 <div class="form-group">
-                    <label>📅 С (год)</label>
+                    <label>С (год)</label>
                     <input type="number" name="year_from" value="<%= year_from %>" min="2000" max="2030" placeholder="Все">
                 </div>
                 <div class="form-group">
-                    <label>📅 По (год)</label>
+                    <label>По (год)</label>
                     <input type="number" name="year_to" value="<%= year_to %>" min="2000" max="2030" placeholder="Все">
                 </div>
                 <button type="submit">🔍 Показать</button>
@@ -211,29 +176,30 @@
             %>
                 <div class="session-card">
                     <div class="session-header">
-                        📚 <%= session.semester %> семестр, <%= session.year %> год
+                        📖 <%= session.semester %> семестр, <%= session.year %> год
                     </div>
-                    <div class="grade-list">
-                        <% session.grades.forEach(grade => {
-                            let scoreClass = '';
-                            let ects = '';
-                            let traditional = '';
-                            if (grade.score >= 90) { scoreClass = 'score-high'; ects = 'A- / A / A+'; traditional = 'Отлично'; }
-                            else if (grade.score >= 75) { scoreClass = 'score-high'; ects = 'B- / B / B+'; traditional = 'Хорошо'; }
-                            else if (grade.score >= 60) { scoreClass = 'score-mid'; ects = 'C- / C / C+'; traditional = 'Удовлетворительно'; }
-                            else if (grade.score >= 50) { scoreClass = 'score-mid'; ects = 'E'; traditional = 'Неудовлетворительно (пересдача)'; }
-                            else { scoreClass = 'score-low'; ects = 'F / FX'; traditional = 'Неудовлетворительно'; }
-                        %>
-                            <div class="grade-card">
-                                <span class="grade-subject"><%= grade.subject_name %></span>
-                                <span class="grade-score <%= scoreClass %>"><%= grade.score %></span>
-                                <span class="grade-ects"><%= ects %></span>
-                                <span class="grade-traditional"><%= traditional %></span>
-                            </div>
-                        <% }) %>
-                    </div>
+                    
+                    <% session.grades.forEach(grade => {
+                        let scoreClass = '';
+                        let ects = '';
+                        let traditional = '';
+                        
+                        if (grade.score >= 90) { scoreClass = 'score-high'; ects = 'A'; traditional = 'Отлично'; }
+                        else if (grade.score >= 75) { scoreClass = 'score-high'; ects = 'B'; traditional = 'Хорошо'; }
+                        else if (grade.score >= 60) { scoreClass = 'score-mid'; ects = 'C/D'; traditional = 'Удовлетворительно'; }
+                        else if (grade.score >= 50) { scoreClass = 'score-mid'; ects = 'E'; traditional = 'Удовлетворительно'; }
+                        else { scoreClass = 'score-low'; ects = 'F'; traditional = 'Неудовлетворительно'; }
+                    %>
+                        <div class="grade-card">
+                            <span class="grade-subject"><%= grade.subject_name %></span>
+                            <span class="grade-score <%= scoreClass %>"><%= grade.score %></span>
+                            <span class="grade-ects"><%= ects %></span>
+                            <span class="grade-traditional"><%= traditional %></span>
+                        </div>
+                    <% }) %>
+                    
                     <div class="session-avg">
-                        📈 Средний балл: <strong><%= sessionAvg %></strong> / 100
+                        📈 Средний балл за сессию: <strong><%= sessionAvg %></strong> / 100
                     </div>
                 </div>
             <% }) %>
@@ -241,19 +207,21 @@
             <% if (totalCount > 0) { 
                 const overallAvg = Math.round(totalScores / totalCount);
             %>
-                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 15px; text-align: center; margin-top: 20px;">
-                    <h3>📊 ИТОГОВАЯ СТАТИСТИКА</h3>
-                    <p style="font-size: 24px; margin: 10px 0;"><%= overallAvg %> / 100 баллов</p>
-                    <p>📚 Всего дисциплин: <%= totalCount %></p>
+                <div style="background: #1B2A4A; color: white; padding: 30px; border-radius: 8px; text-align: center; margin-top: 30px; border-left: 6px solid #E8B944;">
+                    <h3 style="font-size: 18px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; margin-bottom: 15px;">Итоговая статистика за период</h3>
+                    <p style="font-size: 48px; font-weight: 700; color: #E8B944; margin-bottom: 10px;"><%= overallAvg %> <span style="font-size: 24px; color: white; opacity: 0.7;">/ 100</span></p>
+                    <p style="font-size: 16px; opacity: 0.9;">Всего дисциплин: <%= totalCount %></p>
                 </div>
             <% } %>
         <% } else { %>
             <div class="empty-state">
-                <p>📭 Нет данных за выбранный период</p>
+                📭 Нет данных за выбранный период
             </div>
         <% } %>
         
-        <button class="print-btn" onclick="window.print()">🖨 Распечатать отчёт</button>
+        <div style="margin-top: 30px;">
+            <button class="print-btn" onclick="window.print()">🖨 Распечатать отчёт</button>
+        </div>
     </div>
 </body>
 </html>

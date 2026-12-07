@@ -3,107 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Дисциплины - Преподаватель</title>
+    <title>Дисциплины - НГТУ НЭТИ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #F5F7FA; font-size: 16px; }
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0F1D3A;
             color: white;
-            padding: 20px 40px;
+            padding: 0 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            height: 75px;
+            border-bottom: 3px solid #E8B944;
         }
-        .header h1 { font-size: 24px; }
-        .user-info { 
-            display: flex; 
-            align-items: center; 
-            gap: 20px;
-            background: rgba(255,255,255,0.15);
-            padding: 8px 20px;
-            border-radius: 40px;
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: #E8B944;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #0F1D3A; font-size: 22px; font-weight: bold;
         }
+        .header h1 { font-size: 20px; }
+        .header h1 span { color: #E8B944; }
         .logout-btn {
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s ease;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 9px 18px; border-radius: 6px;
+            text-decoration: none; color: white; font-size: 15px;
         }
-        .logout-btn:hover {
-            background: rgba(255,255,255,0.35);
-            transform: translateY(-2px);
-        }
+        .logout-btn:hover { background: #E8B944; color: #0F1D3A; border-color: #E8B944; }
+        
         .container { max-width: 1200px; margin: 0 auto; padding: 30px; }
-        .nav-links { margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav-links { margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
         .nav-links a {
-            background: white;
-            color: #667eea;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: all 0.3s ease;
+            background: white; color: #1B2A4A; padding: 13px 26px;
+            text-decoration: none; border-radius: 6px; font-weight: 600;
+            font-size: 16px; border-bottom: 3px solid transparent;
+            transition: all 0.3s;
         }
         .nav-links a:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-            background: #f8f9ff;
+            border-bottom-color: #E8B944;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         .card {
             background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid #E8B944;
         }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        .card h3 {
+            color: #1B2A4A;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #F0F2F5;
+            font-size: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .card h3 { color: #667eea; margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
         .subject-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 10px;
-            border-bottom: 1px solid #e0e0e0;
-            transition: all 0.3s ease;
-            border-radius: 8px;
+            padding: 16px 12px;
+            border-bottom: 1px solid #F0F2F5;
+            transition: all 0.3s;
+            border-radius: 6px;
         }
         .subject-item:hover {
-            background: #f7fafc;
+            background: #FAFBFC;
             transform: translateX(5px);
         }
-        .subject-name { font-size: 16px; font-weight: 500; }
+        .subject-name { font-size: 16px; font-weight: 500; color: #1B2A4A; }
         .subject-stats { text-align: right; }
         .badge {
             display: inline-block;
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 700;
         }
-        .badge-high { background: #c6f6d5; color: #22543d; }
-        .badge-mid { background: #feebc8; color: #7b341e; }
-        .badge-low { background: #fed7d7; color: #742a2a; }
+        .badge-high { background: #D1FAE5; color: #065F46; }
+        .badge-mid { background: #FEF3C7; color: #92400E; }
+        .badge-low { background: #FEE2E2; color: #991B1B; }
         .export-btn {
-            background: #48bb78;
+            background: #16A34A;
             color: white;
             border: none;
-            padding: 8px 16px;
-            border-radius: 8px;
+            padding: 8px 18px;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 13px;
-            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
         }
         .export-btn:hover {
-            background: #38a169;
+            background: #15803D;
             transform: translateY(-2px);
             box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
@@ -111,7 +110,10 @@
 </head>
 <body>
     <div class="header">
-        <h1>📚 Рейтинг дисциплин</h1>
+        <div class="header-left">
+            <div class="logo-icon">Н</div>
+            <h1>НГТУ НЭТИ <span>| Рейтинг дисциплин</span></h1>
+        </div>
         <div class="user-info">
             <span>👨‍🏫 <%= user.full_name || user.username %></span>
             <a href="/logout" class="logout-btn">Выйти</a>
@@ -140,17 +142,17 @@
                             <span class="badge <%= badgeClass %>">
                                 Средний: <%= Math.round(subject.avg_score) %>
                             </span>
-                            <span style="margin-left: 15px; font-size: 13px; color: #666;">
+                            <span style="margin-left: 15px; font-size: 14px; color: #6B7280;">
                                 мин: <%= Math.round(subject.min_score) %> • макс: <%= Math.round(subject.max_score) %>
                             </span>
-                            <span style="margin-left: 15px; font-size: 13px; color: #666;">
+                            <span style="margin-left: 15px; font-size: 14px; color: #6B7280;">
                                 👥 <%= subject.students_count %>
                             </span>
                         </div>
                     </div>
                 <% }) %>
             <% } else { %>
-                <p style="color: #888; text-align: center;">Нет данных о дисциплинах</p>
+                <p style="color: #9CA3AF; text-align: center;">Нет данных о дисциплинах</p>
             <% } %>
         </div>
     </div>

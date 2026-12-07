@@ -1,4 +1,4 @@
--- Таблица пользователей (с группой и ФИО)
+-- Таблица пользователей
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE NOT NULL,
@@ -18,12 +18,20 @@ CREATE TABLE IF NOT EXISTS sessions (
     FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- Таблица дисциплин (оценки в 100-балльной шкале)
+-- Таблица дисциплин (справочник)
+CREATE TABLE IF NOT EXISTS subjects (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT UNIQUE NOT NULL,
+    sort_order INTEGER DEFAULT 0
+);
+
+-- Таблица оценок
 CREATE TABLE IF NOT EXISTS grades (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     session_id INTEGER NOT NULL,
     subject_name TEXT NOT NULL,
     score INTEGER NOT NULL CHECK (score >= 0 AND score <= 100),
+    assessment_type TEXT DEFAULT 'exam',
     FOREIGN KEY(session_id) REFERENCES sessions(id) ON DELETE CASCADE
 );
 

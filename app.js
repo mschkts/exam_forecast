@@ -3,7 +3,7 @@ const session = require('express-session');
 const bcrypt = require('bcrypt');
 const path = require('path');
 const queries = require('./db/queries');
-const { calculateOverallAvg, generateRecommendations, predictNextScore } = require('./forecast');
+const { calculateOverallAvg, generateRecommendations, predictNextScore, analyzeSemesters } = require('./forecast');
 
 const app = express();
 
@@ -82,8 +82,22 @@ app.post('/register', async (req, res) => {
 });
 
 // ============= ДОБАВЛЕНИЕ СЕССИИ =============
-app.get('/add-session', requireAuth, (req, res) => {
-    res.render('add_session', { error: null, user: req.session.user });
+app.get('/add-session', requireAuth, async (req, res) => {
+    try {
+        const subjects = await queries.all('subjects/getAllSubjects', []);
+        res.render('add_session', { 
+            error: null, 
+            user: req.session.user,
+            subjects: subjects
+        });
+    } catch (err) {
+        console.error(err);
+        res.render('add_session', { 
+            error: null, 
+            user: req.session.user,
+            subjects: []
+        });
+    }
 });
 
 app.post('/add-session', requireAuth, async (req, res) => {
@@ -101,12 +115,15 @@ app.post('/add-session', requireAuth, async (req, res) => {
             const sessionId = sessionResult.lastID;
             
             for (const subject of subjects) {
-                if (subject.name && subject.score) {
-                    await queries.run('grades/addGrade', [
-                        sessionId, subject.name, parseInt(subject.score)
-                    ]);
-                }
-            }
+    if (subject.name && subject.score) {
+        await queries.run('grades/addGrade', [
+            sessionId, 
+            subject.name, 
+            parseInt(subject.score),
+            subject.assessment_type || 'exam'
+        ]);
+    }
+}
             return { sessionId };
         });
         res.redirect('/dashboard');
@@ -150,7 +167,27 @@ app.get('/dashboard', requireAuth, async (req, res) => {
             sessions.push(session);
         }
         
-        const subjectStats = await queries.all('grades/getSubjectStats', [req.session.userId]);
+        const subjectStatsBySemester = await queries.all('grades/getSubjectStatsBySemester', [req.session.userId]);
+        const semestersMap = new Map();
+        for (const row of subjectStatsBySemester) {
+            const key = `${row.semester}-${row.year}`;
+            if (!semestersMap.has(key)) {
+                semestersMap.set(key, { semester: row.semester, year: row.year, subjects: [] });
+            }
+            semestersMap.get(key).subjects.push({
+                subject_name: row.subject_name,
+                avg_score: row.avg_score,
+                min_score: row.min_score,
+                max_score: row.max_score,
+                count: row.count
+            });
+        }
+        // Сортируем дисциплины внутри каждого семестра по возрастанию среднего балла
+        for (const sem of semestersMap.values()) {
+            sem.subjects.sort((a, b) => a.avg_score - b.avg_score);
+        }
+        const subjectStatsGrouped = Array.from(semestersMap.values());
+        const subjectStats = subjectStatsBySemester;
         const overallAvg = calculateOverallAvg(sessions);
         
         const sessionAverages = sessions.map(session => {
@@ -160,13 +197,16 @@ app.get('/dashboard', requireAuth, async (req, res) => {
         
         const prediction = predictNextScore(sessionAverages);
         const recommendations = generateRecommendations(subjectStats, overallAvg);
+        const semesterAnalysis = analyzeSemesters(sessions);
         
         res.render('dashboard', {
             user: req.session.user,
             sessions: sessions,
             subjectStats: subjectStats,
+            subjectStatsGrouped: subjectStatsGrouped,
             overallAvg: overallAvg,
             prediction: prediction,
+            semesterAnalysis: semesterAnalysis,
             recommendations: recommendations
         });
     } catch (err) {
@@ -319,7 +359,7 @@ app.get('/teacher/group/:groupName', requireTeacher, async (req, res) => {
     const semester = req.query.semester ? parseInt(req.query.semester) : null;
     const year = req.query.year ? parseInt(req.query.year) : null;
     
-    console.log('🔍 Фильтр:', { semester, year, groupName });
+    console.log('🔍 ФИЛЬТР:', 'semester=', semester, 'year=', year, 'groupName=', req.params.groupName);
     
     try {
         let students = await queries.all('users/getStudentsByGroup', [groupName]);
@@ -327,10 +367,18 @@ app.get('/teacher/group/:groupName', requireTeacher, async (req, res) => {
         for (const student of students) {
             let sessionsData;
             if (semester && year) {
-                sessionsData = await queries.all('sessions/getStudentSessionsFiltered', [student.id, semester, year]);
-            } else {
-                sessionsData = await queries.all('sessions/getStudentSessionsWithGrades', [student.id]);
-            }
+    // Оба параметра
+    sessionsData = await queries.all('sessions/getStudentSessionsFiltered', [student.id, semester, year]);
+} else if (semester) {
+    // Только семестр
+    sessionsData = await queries.all('sessions/getStudentSessionsBySemester', [student.id, semester]);
+} else if (year) {
+    // Только год
+    sessionsData = await queries.all('sessions/getStudentSessionsByYear', [student.id, year]);
+} else {
+    // Без фильтра
+    sessionsData = await queries.all('sessions/getStudentSessionsWithGrades', [student.id]);
+}
             
             const sessionsMap = new Map();
             for (const row of sessionsData) {
@@ -343,12 +391,13 @@ app.get('/teacher/group/:groupName', requireTeacher, async (req, res) => {
                     });
                 }
                 if (row.subject_name) {
-                    sessionsMap.get(row.session_id).grades.push({
-                        id: row.grade_id,
-                        name: row.subject_name,
-                        score: row.score
-                    });
-                }
+    sessionsMap.get(row.session_id).grades.push({
+        id: row.grade_id,
+        name: row.subject_name,
+        score: row.score,
+        assessment_type: row.assessment_type
+    });
+}
             }
             
             const sessionsList = [];

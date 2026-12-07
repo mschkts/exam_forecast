@@ -3,84 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Группа <%= groupName %> - Успеваемость</title>
+    <title>Группа <%= groupName %> - НГТУ НЭТИ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f2f5;
+            background: #F5F7FA;
             color: #333;
+            font-size: 16px;
         }
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0F1D3A;
             color: white;
-            padding: 20px 40px;
+            padding: 0 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            height: 75px;
+            border-bottom: 3px solid #E8B944;
         }
-        .header h1 { font-size: 24px; }
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            background: rgba(255,255,255,0.15);
-            padding: 8px 20px;
-            border-radius: 40px;
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: #E8B944;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #0F1D3A; font-size: 22px; font-weight: bold;
         }
+        .header h1 { font-size: 20px; }
+        .header h1 span { color: #E8B944; }
+        .user-info { display: flex; align-items: center; gap: 15px; font-size: 16px; }
         .logout-btn {
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s ease;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 9px 18px; border-radius: 6px;
+            text-decoration: none; color: white; font-size: 15px;
+            transition: all 0.3s;
         }
-        .logout-btn:hover {
-            background: rgba(255,255,255,0.35);
-            transform: translateY(-2px);
-        }
+        .logout-btn:hover { background: #E8B944; color: #0F1D3A; border-color: #E8B944; }
+        
         .container { max-width: 1300px; margin: 0 auto; padding: 30px; }
-        .nav-links {
-            margin-bottom: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
+        .nav-links { margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
         .nav-links a {
-            background: white;
-            color: #667eea;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: all 0.3s ease;
+            background: white; color: #1B2A4A; padding: 13px 26px;
+            text-decoration: none; border-radius: 6px; font-weight: 600;
+            font-size: 16px; border-bottom: 3px solid transparent;
+            transition: all 0.3s;
         }
         .nav-links a:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-            background: #f8f9ff;
+            border-bottom-color: #E8B944;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         .back-btn {
-            background: #a0aec0;
-            padding: 10px 20px;
+            background: #F0F2F5;
+            padding: 11px 22px;
             border: none;
-            border-radius: 8px;
-            color: white;
+            border-radius: 6px;
+            color: #4B5563;
             cursor: pointer;
             margin-bottom: 20px;
-            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
         }
         .back-btn:hover {
-            background: #718096;
+            background: #E5E7EB;
             transform: translateY(-2px);
         }
         .filters-bar {
             background: white;
-            padding: 16px 24px;
-            border-radius: 16px;
+            padding: 20px 25px;
+            border-radius: 8px;
             margin-bottom: 25px;
             display: flex;
             justify-content: space-between;
@@ -88,41 +82,35 @@
             flex-wrap: wrap;
             gap: 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid #E8B944;
         }
-        .search-left {
-            flex: 2;
-            min-width: 250px;
-        }
+        .search-left { flex: 2; min-width: 250px; }
         .search-left label {
-            font-weight: 600;
-            color: #4a5568;
-            font-size: 13px;
+            font-weight: 700;
+            color: #1B2A4A;
+            font-size: 14px;
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
-        .search-input-wrapper {
-            position: relative;
-        }
+        .search-input-wrapper { position: relative; }
         .search-input-wrapper input {
             width: 100%;
-            padding: 10px 15px;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            padding: 12px 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.2s;
         }
         .search-input-wrapper input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+            border-color: #E8B944;
+            box-shadow: 0 0 0 3px rgba(232,185,68,0.15);
         }
         .search-results {
             position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
+            top: 100%; left: 0; right: 0;
             background: white;
-            border-radius: 12px;
+            border-radius: 8px;
             margin-top: 8px;
             max-height: 280px;
             overflow-y: auto;
@@ -131,13 +119,14 @@
             display: none;
         }
         .search-result-item {
-            padding: 12px 16px;
-            border-bottom: 1px solid #edf2f7;
+            padding: 14px 18px;
+            border-bottom: 1px solid #F0F2F5;
             cursor: pointer;
             transition: background 0.2s;
+            font-size: 15px;
         }
-        .search-result-item:hover { background: #f7fafc; }
-        .search-result-item strong { color: #667eea; }
+        .search-result-item:hover { background: #FAFBFC; }
+        .search-result-item strong { color: #1B2A4A; }
         .filters-right {
             display: flex;
             gap: 15px;
@@ -147,82 +136,84 @@
         .filter-item {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         .filter-item label {
-            font-weight: 600;
-            color: #4a5568;
-            font-size: 13px;
+            font-weight: 700;
+            color: #1B2A4A;
+            font-size: 14px;
         }
         .filter-item select {
-            padding: 10px 12px;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            font-size: 14px;
+            padding: 12px 14px;
+            border: 2px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 15px;
             background: white;
-            min-width: 130px;
+            min-width: 140px;
             cursor: pointer;
         }
         .filter-item select:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #E8B944;
         }
         .filter-buttons {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             align-items: center;
         }
         .btn-apply {
-            background: #667eea;
+            background: #1B2A4A;
             color: white;
             border: none;
-            padding: 10px 24px;
-            border-radius: 10px;
+            padding: 12px 24px;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.3s;
         }
         .btn-apply:hover {
-            background: #5a67d8;
+            background: #0F1D3A;
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(27,42,74,0.3);
         }
         .btn-clear {
-            background: #e2e8f0;
-            color: #4a5568;
+            background: #F0F2F5;
+            color: #4B5563;
             border: none;
-            padding: 10px 20px;
-            border-radius: 10px;
+            padding: 12px 20px;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
         }
         .btn-clear:hover {
-            background: #cbd5e0;
+            background: #E5E7EB;
             transform: translateY(-2px);
         }
         h2 {
             margin: 20px 0;
-            color: #2d3748;
-            font-size: 22px;
+            color: #1B2A4A;
+            font-size: 24px;
         }
         .student-card {
             background: white;
-            border-radius: 20px;
+            border-radius: 8px;
             margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
             overflow: hidden;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
+            border-top: 4px solid #E8B944;
         }
         .student-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         }
         .student-header {
-            background: #f8fafc;
-            padding: 18px 25px;
-            border-bottom: 1px solid #e9ecef;
+            background: #FAFBFC;
+            padding: 20px 28px;
+            border-bottom: 1px solid #F0F2F5;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -230,57 +221,58 @@
             gap: 15px;
         }
         .student-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #2d3748;
+            font-size: 19px;
+            font-weight: 700;
+            color: #1B2A4A;
         }
         .student-name span {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: normal;
-            color: #718096;
+            color: #6B7280;
             margin-left: 8px;
         }
         .student-avg {
-            font-size: 15px;
-            font-weight: bold;
-            padding: 6px 14px;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 7px 16px;
             border-radius: 30px;
         }
-        .score-high { background: #c6f6d5; color: #22543d; }
-        .score-mid { background: #feebc8; color: #7b341e; }
-        .score-low { background: #fed7d7; color: #742a2a; }
-        .student-content { padding: 20px 25px; }
+        .score-high { background: #D1FAE5; color: #065F46; }
+        .score-mid { background: #FEF3C7; color: #92400E; }
+        .score-low { background: #FEE2E2; color: #991B1B; }
+        .student-content { padding: 22px 28px; }
         .session-block {
-            background: #fafbfc;
-            border-radius: 14px;
-            padding: 16px 20px;
+            background: #FAFBFC;
+            border-radius: 8px;
+            padding: 18px 22px;
             margin-bottom: 20px;
-            border: 1px solid #edf2f7;
+            border: 1px solid #F0F2F5;
         }
+        .session-block:last-child { margin-bottom: 0; }
         .session-title {
-            font-weight: bold;
-            font-size: 15px;
-            color: #4a5568;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 16px;
+            color: #1B2A4A;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E5E7EB;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         .edit-session-link {
             text-decoration: none;
-            color: #ed8936;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            color: #E8B944;
+            font-size: 18px;
+            transition: all 0.2s;
         }
         .edit-session-link:hover {
-            color: #dd6b20;
-            transform: scale(1.05);
+            color: #D4A532;
+            transform: scale(1.15);
         }
         .grades-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 12px;
         }
         .grade-item {
@@ -288,53 +280,71 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 16px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            transition: all 0.2s ease;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #E5E7EB;
+            transition: all 0.2s;
+            gap: 8px;
         }
         .grade-item:hover {
-            background: #f7fafc;
+            background: #FAFBFC;
             transform: translateX(3px);
+            border-color: #E8B944;
         }
-        .grade-subject { font-weight: 500; color: #2d3748; }
-        .grade-score {
-            font-weight: bold;
-            padding: 3px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-        }
-        .grade-high { background: #c6f6d5; color: #22543d; }
-        .grade-mid { background: #feebc8; color: #7b341e; }
-        .grade-low { background: #fed7d7; color: #742a2a; }
-        .edit-link {
-            margin-left: 8px;
-            text-decoration: none;
-            color: #667eea;
+        .grade-subject { 
+            font-weight: 500; 
+            color: #374151; 
             font-size: 14px;
-            transition: all 0.2s ease;
+            flex: 1;
+        }
+        .badge-type {
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-top: 3px;
+        }
+        .badge-exam { background: #FEF3C7; color: #92400E; }
+        .badge-credit { background: #DBEAFE; color: #1E40AF; }
+        .grade-score {
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .grade-high { background: #D1FAE5; color: #065F46; }
+        .grade-mid { background: #FEF3C7; color: #92400E; }
+        .grade-low { background: #FEE2E2; color: #991B1B; }
+        .edit-link {
+            text-decoration: none;
+            color: #E8B944;
+            font-size: 16px;
+            transition: all 0.2s;
         }
         .edit-link:hover {
-            color: #5a67d8;
-            transform: scale(1.05);
+            color: #D4A532;
+            transform: scale(1.15);
         }
         .empty-state {
             text-align: center;
             padding: 50px;
-            color: #a0aec0;
+            color: #9CA3AF;
             background: white;
-            border-radius: 20px;
+            border-radius: 8px;
         }
         .highlight {
             animation: highlight 1.5s ease-out;
-            border: 2px solid #667eea !important;
         }
         @keyframes highlight {
-            0% { box-shadow: 0 0 0 0 rgba(102,126,234,0.5); border-color: #667eea; }
-            70% { box-shadow: 0 0 0 8px rgba(102,126,234,0); border-color: #667eea; }
-            100% { box-shadow: none; border-color: transparent; }
+            0% { box-shadow: 0 0 0 0 rgba(232,185,68,0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(232,185,68,0); }
+            100% { box-shadow: none; }
         }
         @media (max-width: 900px) {
+            .header { flex-direction: column; height: auto; padding: 15px; gap: 10px; }
             .filters-bar { flex-direction: column; align-items: stretch; }
             .filters-right { flex-wrap: wrap; }
             .grades-grid { grid-template-columns: 1fr; }
@@ -343,9 +353,12 @@
 </head>
 <body>
     <div class="header">
-        <h1>🎓 НГТУ - Группа <%= groupName %></h1>
+        <div class="header-left">
+            <div class="logo-icon">Н</div>
+            <h1>НГТУ НЭТИ <span>| Группа <%= groupName %></span></h1>
+        </div>
         <div class="user-info">
-            <span>👨‍🏫 преподаватель</span>
+            <span>👨‍🏫 <%= user.full_name || user.username %></span>
             <a href="/logout" class="logout-btn">Выйти</a>
         </div>
     </div>
@@ -392,14 +405,11 @@
                                 <option value="<%= f.year %>" <%= filterYear === f.year ? 'selected' : '' %>><%= f.year %></option>
                             <% }); %>
                         <% } %>
-                        <option value="2023">2023</option>
-                        <option value="2024">2024</option>
-                        <option value="2025">2025</option>
                     </select>
                 </div>
                 <div class="filter-buttons">
                     <button class="btn-apply" onclick="applyFilter()">🔍 Применить</button>
-                    <button class="btn-clear" onclick="clearFilter()">🗑 Сбросить все</button>
+                    <button class="btn-clear" onclick="clearFilter()">🗑 Сбросить</button>
                 </div>
             </div>
         </div>
@@ -432,11 +442,18 @@
                                         <div class="grades-grid">
                                             <% session.grades.forEach(function(grade) { 
                                                 var gradeClass = grade.score >= 75 ? 'grade-high' : (grade.score >= 60 ? 'grade-mid' : 'grade-low');
+                                                var isCredit = grade.assessment_type === 'credit';
                                             %>
                                                 <div class="grade-item">
-                                                    <span class="grade-subject"><%= grade.name %></span>
-                                                    <span class="grade-score <%= gradeClass %>"><%= grade.score %> баллов</span>
-                                                    <a href="/teacher/grade/<%= grade.id %>" class="edit-link" title="Редактировать оценку">✏️</a>
+                                                    <div class="grade-subject">
+                                                        <%= grade.name %>
+                                                        <br>
+                                                        <span class="badge-type <%= isCredit ? 'badge-credit' : 'badge-exam' %>">
+                                                            <%= isCredit ? 'Зачёт' : 'Экзамен' %>
+                                                        </span>
+                                                    </div>
+                                                    <span class="grade-score <%= gradeClass %>"><%= grade.score %></span>
+                                                    <a href="/teacher/grade/<%= grade.id %>" class="edit-link" title="Редактировать">✏️</a>
                                                 </div>
                                             <% }); %>
                                         </div>
@@ -467,8 +484,6 @@
         }
         
         function clearFilter() {
-            document.getElementById('semesterFilter').value = '';
-            document.getElementById('yearFilter').value = '';
             window.location.href = '/teacher/group/<%= encodeURIComponent(groupName) %>';
         }
         
@@ -491,8 +506,8 @@
                         searchResults.innerHTML = students.map(function(s) {
                             return '<div class="search-result-item" onclick="goToStudent(' + s.id + ', \'' + (s.full_name || s.username).replace(/'/g, "\\'") + '\')">' +
                                 '<strong>' + (s.full_name || s.username) + '</strong>' +
-                                '<span style="color:#718096"> (' + (s.group_name || 'без группы') + ')</span>' +
-                                '<span style="float:right; color:#667eea">' + (s.avg_score ? Math.round(s.avg_score) : 0) + ' баллов</span>' +
+                                '<span style="color:#6B7280"> (' + (s.group_name || 'без группы') + ')</span>' +
+                                '<span style="float:right; color:#1B2A4A; font-weight:700;">' + (s.avg_score ? Math.round(s.avg_score) : 0) + '</span>' +
                                 '</div>';
                         }).join('');
                         searchResults.style.display = 'block';

@@ -3,116 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Редактирование оценки</title>
+    <title>Редактирование оценки - НГТУ НЭТИ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #F5F7FA; font-size: 16px; }
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0F1D3A;
             color: white;
-            padding: 20px 40px;
+            padding: 0 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            height: 75px;
+            border-bottom: 3px solid #E8B944;
         }
-        .header h1 { font-size: 24px; }
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            background: rgba(255,255,255,0.15);
-            padding: 8px 20px;
-            border-radius: 40px;
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: #E8B944;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #0F1D3A; font-size: 22px; font-weight: bold;
         }
+        .header h1 { font-size: 20px; }
+        .header h1 span { color: #E8B944; }
+        .user-info { display: flex; align-items: center; gap: 15px; font-size: 16px; }
         .logout-btn {
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s ease;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 9px 18px; border-radius: 6px;
+            text-decoration: none; color: white; font-size: 15px;
+            transition: all 0.3s;
         }
-        .logout-btn:hover {
-            background: rgba(255,255,255,0.35);
-            transform: translateY(-2px);
-        }
+        .logout-btn:hover { background: #E8B944; color: #0F1D3A; border-color: #E8B944; }
+        
         .container {
-            max-width: 600px;
+            max-width: 700px;
             margin: 40px auto;
-            padding: 30px;
+            padding: 40px;
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #E8B944;
         }
         h2 {
-            color: #667eea;
-            margin-bottom: 20px;
+            color: #1B2A4A;
+            margin-bottom: 30px;
             text-align: center;
+            font-size: 26px;
         }
         .info-card {
-            background: #f7fafc;
-            padding: 20px;
-            border-radius: 12px;
+            background: #FAFBFC;
+            padding: 22px;
+            border-radius: 8px;
             margin-bottom: 25px;
+            border-left: 4px solid #E8B944;
         }
         .info-row {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 0;
+            border-bottom: 1px solid #F0F2F5;
         }
+        .info-row:last-child { border-bottom: none; }
         .info-label {
-            font-weight: bold;
-            color: #4a5568;
+            font-weight: 700;
+            color: #6B7280;
+            font-size: 14px;
         }
         .info-value {
-            color: #2d3748;
+            color: #1B2A4A;
+            font-weight: 600;
+            text-align: right;
         }
+        
         .current-score {
-            background: #edf2f7;
+            background: linear-gradient(135deg, #1B2A4A 0%, #0F1D3A 100%);
+            color: white;
             text-align: center;
-            padding: 15px;
-            border-radius: 12px;
+            padding: 25px;
+            border-radius: 8px;
             margin-bottom: 25px;
+            border-left: 4px solid #E8B944;
         }
         .current-score .label {
             font-size: 14px;
-            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 8px;
         }
         .current-score .value {
-            font-size: 32px;
-            font-weight: bold;
-            color: #667eea;
+            font-size: 42px;
+            font-weight: 700;
+            color: #E8B944;
         }
-        .form-group {
-            margin-bottom: 25px;
-        }
+        
+        .form-group { margin-bottom: 25px; }
         label {
             display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #555;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1B2A4A;
+            font-size: 15px;
         }
         input {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: all 0.2s ease;
+            padding: 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            color: #1B2A4A;
+            transition: all 0.2s;
         }
         input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+            border-color: #E8B944;
+            box-shadow: 0 0 0 3px rgba(232,185,68,0.15);
         }
         .range-hint {
-            font-size: 12px;
-            color: #718096;
-            margin-top: 5px;
+            background: #F9FAFB;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #6B7280;
+            margin-top: 10px;
+            line-height: 1.6;
+            border-left: 3px solid #E8B944;
         }
+        
         .buttons {
             display: flex;
             gap: 15px;
@@ -120,51 +141,60 @@
         }
         .btn-save {
             flex: 1;
-            background: #48bb78;
+            background: #16A34A;
             color: white;
             border: none;
-            padding: 12px;
-            border-radius: 10px;
+            padding: 15px;
+            border-radius: 6px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .btn-save:hover {
-            background: #38a169;
+            background: #15803D;
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(22,163,74,0.4);
         }
         .btn-cancel {
             flex: 1;
-            background: #a0aec0;
-            color: white;
+            background: #F0F2F5;
+            color: #4B5563;
             border: none;
-            padding: 12px;
-            border-radius: 10px;
+            padding: 15px;
+            border-radius: 6px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
             text-decoration: none;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .btn-cancel:hover {
-            background: #718096;
+            background: #E5E7EB;
             transform: translateY(-2px);
         }
-        .error {
-            background: #fed7d7;
-            color: #c53030;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .back-link {
+            display: block;
             text-align: center;
+            margin-top: 20px;
+            color: #6B7280;
+            text-decoration: none;
+            font-size: 14px;
         }
+        .back-link:hover { color: #1B2A4A; }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>🎓 НГТУ - Преподавательская панель</h1>
+        <div class="header-left">
+            <div class="logo-icon">Н</div>
+            <h1>НГТУ НЭТИ <span>| Редактирование оценки</span></h1>
+        </div>
         <div class="user-info">
             <span>👨‍🏫 <%= user.full_name || user.username %></span>
             <a href="/logout" class="logout-btn">Выйти</a>
@@ -188,6 +218,12 @@
                 <span class="info-value"><%= grade.subject_name %></span>
             </div>
             <div class="info-row">
+                <span class="info-label">Тип:</span>
+                <span class="info-value">
+                    <%= grade.assessment_type === 'credit' ? '📘 Зачёт' : '📝 Экзамен' %>
+                </span>
+            </div>
+            <div class="info-row">
                 <span class="info-label">Семестр:</span>
                 <span class="info-value"><%= grade.semester %> семестр, <%= grade.year %> год</span>
             </div>
@@ -203,13 +239,18 @@
                 <label>Новый балл (0-100)</label>
                 <input type="number" name="score" min="0" max="100" step="1" value="<%= grade.score %>" required>
                 <div class="range-hint">
-                    📊 0-49: неудовлетворительно | 50-59: пересдача | 60-74: удовлетворительно | 75-89: хорошо | 90-100: отлично
+                    📊 <strong>Шкала оценок:</strong><br>
+                    • 0-49: неудовлетворительно (долг)<br>
+                    • 50-59: удовлетворительно (E)<br>
+                    • 60-74: удовлетворительно (C/D)<br>
+                    • 75-89: хорошо (B)<br>
+                    • 90-100: отлично (A)
                 </div>
             </div>
             
             <div class="buttons">
                 <button type="submit" class="btn-save">💾 Сохранить</button>
-                <a href="javascript:history.back()" class="btn-cancel">❌ Отмена</a>
+                <a href="javascript:history.back()" class="btn-cancel">Отмена</a>
             </div>
         </form>
     </div>

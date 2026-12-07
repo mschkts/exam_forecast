@@ -4,7 +4,8 @@ SELECT
     s.year, 
     g.id as grade_id, 
     g.subject_name, 
-    g.score
+    g.score,
+    g.assessment_type
 FROM sessions s
 LEFT JOIN grades g ON s.id = g.session_id
 WHERE s.user_id = ?

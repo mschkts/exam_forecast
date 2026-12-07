@@ -3,205 +3,292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Дашборд - Прогноз успеваемости (НГТУ)</title>
+    <title>Дашборд - Прогноз успеваемости НГТУ НЭТИ </title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #F5F7FA; font-size: 16px; }
+        
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0F1D3A;
             color: white;
-            padding: 20px 40px;
+            padding: 0 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            height: 75px;
+            border-bottom: 3px solid #E8B944;
         }
-        .header h1 { font-size: 24px; }
-        .user-info { 
-            display: flex; 
-            align-items: center; 
-            gap: 20px;
-            background: rgba(255,255,255,0.15);
-            padding: 8px 20px;
-            border-radius: 40px;
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: #E8B944;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #0F1D3A; font-size: 22px; font-weight: bold;
         }
-        .user-name { font-weight: bold; }
+        .header h1 { font-size: 20px; font-weight: 600; }
+        .header h1 span { color: #E8B944; }
+        .user-info { display: flex; align-items: center; gap: 15px; font-size: 16px; }
         .user-group {
-            background: rgba(255,255,255,0.3);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 14px;
+            background: #E8B944; color: #0F1D3A;
+            padding: 5px 14px; border-radius: 20px;
+            font-size: 14px; font-weight: 700;
         }
         .logout-btn {
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s ease;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 9px 18px; border-radius: 6px;
+            text-decoration: none; color: white; font-size: 15px;
+            transition: all 0.3s;
         }
-        .logout-btn:hover {
-            background: rgba(255,255,255,0.35);
-            transform: translateY(-2px);
-        }
+        .logout-btn:hover { background: #E8B944; color: #0F1D3A; border-color: #E8B944; }
+        
         .container { max-width: 1400px; margin: 0 auto; padding: 30px; }
-        .nav-links { margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; }
+        
+        .nav-links { margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
         .nav-links a {
-            background: white; 
-            color: #667eea; 
-            padding: 12px 24px;
-            text-decoration: none; 
-            border-radius: 8px; 
-            font-weight: bold;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
+            background: white; color: #1B2A4A; padding: 13px 26px;
+            text-decoration: none; border-radius: 6px; font-weight: 600;
+            font-size: 16px; border-bottom: 3px solid transparent;
+            transition: all 0.3s;
         }
         .nav-links a:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-            background: #f8f9ff;
+            border-bottom-color: #E8B944;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
+        
         .prediction-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white; 
-            padding: 30px; 
-            border-radius: 20px;
-            text-align: center; 
+            background: #1B2A4A;
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
             margin-bottom: 30px;
-            transition: all 0.3s ease;
+            border-left: 6px solid #E8B944;
+            position: relative;
+            overflow: hidden;
         }
-        .prediction-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        .prediction-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -10%;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(232,185,68,0.15) 0%, transparent 70%);
+            border-radius: 50%;
         }
-        .prediction-value { font-size: 64px; font-weight: bold; margin: 20px 0; }
+        .prediction-card h2 {
+            font-size: 18px; font-weight: 400;
+            opacity: 0.8; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 15px;
+        }
+        .prediction-value {
+            font-size: 76px; font-weight: 700;
+            margin: 15px 0; color: #E8B944;
+            position: relative; z-index: 1;
+        }
+        .prediction-label { font-size: 18px; opacity: 0.9; }
+        .prediction-label strong { color: #E8B944; }
+        
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 25px; 
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 25px; margin-bottom: 30px;
         }
         .card {
-            background: white; 
-            border-radius: 15px; 
-            padding: 25px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
-        }
-        .card h3 { color: #667eea; margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
-        .subject-item {
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            padding: 12px; 
-            border-bottom: 1px solid #f0f0f0;
-            transition: all 0.2s ease;
+            background: white;
             border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid #E8B944;
+        }
+        .card h3 {
+            color: #1B2A4A;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #F0F2F5;
+            font-size: 20px;
+        }
+        
+        .subject-semester-title {
+            background: #1B2A4A;
+            color: #E8B944;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .subject-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #F0F2F5;
+            transition: all 0.2s;
         }
         .subject-item:hover {
-            background: #f7fafc;
-            transform: translateX(5px);
+            padding-left: 8px;
+            background: #FAFBFC;
         }
-        .subject-name { font-weight: 500; }
+        .subject-name { font-weight: 500; color: #374151; font-size: 16px; }
         .subject-score {
-            font-weight: bold; 
-            padding: 4px 12px; 
+            font-weight: 700;
+            padding: 5px 14px;
             border-radius: 20px;
+            font-size: 15px;
         }
-        .score-excellent { background: #c6f6d5; color: #22543d; }
-        .score-good { background: #bee3f8; color: #2c5282; }
-        .score-average { background: #feebc8; color: #7b341e; }
-        .score-bad { background: #fed7d7; color: #742a2a; }
-        .recommendation {
-            padding: 15px; 
-            margin-bottom: 15px; 
-            border-radius: 10px; 
-            border-left: 4px solid;
-            transition: all 0.3s ease;
-        }
-        .recommendation:hover {
-            transform: translateX(5px);
-        }
-        .recommendation.critical { background: #fff5f5; border-left-color: #f56565; }
-        .recommendation.warning { background: #fffaf0; border-left-color: #ed8936; }
-        .recommendation.info { background: #ebf8ff; border-left-color: #4299e1; }
-        .recommendation.success { background: #f0fff4; border-left-color: #48bb78; }
-        .recommendation.excellent { background: #faf5ff; border-left-color: #9f7aea; }
-        .sessions-table {
-            background: white; 
-            border-radius: 15px; 
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-        }
-        .sessions-table:hover {
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-        }
-        .sessions-table table { width: 100%; border-collapse: collapse; }
-        .sessions-table th { background: #667eea; color: white; padding: 15px; text-align: left; }
-        .sessions-table td { padding: 15px; border-bottom: 1px solid #e0e0e0; }
-        .sessions-table tr:hover td {
-            background: #f7fafc;
-        }
+        .score-excellent { background: #D1FAE5; color: #065F46; }
+        .score-good { background: #DBEAFE; color: #1E40AF; }
+        .score-average { background: #FEF3C7; color: #92400E; }
+        .score-bad { background: #FEE2E2; color: #991B1B; }
+        
         .add-btn {
-            display: inline-block; 
-            background: #48bb78; 
-            color: white;
-            padding: 12px 24px; 
-            text-decoration: none; 
-            border-radius: 8px;
-            font-weight: bold; 
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
+            display: inline-block;
+            background: #E8B944;
+            color: #0F1D3A;
+            padding: 16px 32px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 15px;
+            transition: all 0.3s;
         }
         .add-btn:hover {
-            transform: translateY(-3px);
-            background: #38a169;
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            background: #D4A532;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232,185,68,0.4);
         }
+        
+        .sessions-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .sessions-table table { width: 100%; border-collapse: collapse; }
+        .sessions-table th {
+            background: #1B2A4A;
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .sessions-table td {
+            padding: 16px;
+            border-bottom: 1px solid #F0F2F5;
+            font-size: 15px;
+        }
+        .sessions-table tr:hover td { background: #FAFBFC; }
         .delete-btn {
-            background: #f56565; 
-            color: white; 
+            background: #FEE2E2;
+            color: #991B1B;
             border: none;
-            padding: 6px 12px; 
-            border-radius: 6px; 
+            padding: 7px 14px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            font-size: 15px;
+            transition: all 0.2s;
         }
-        .delete-btn:hover {
-            background: #e53e3e;
-            transform: scale(1.05);
-        }
-        .discipline-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .delete-btn:hover { background: #FECACA; }
+        
         .discipline-badge {
-            background: #f0f2f5;
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 13px;
-            color: #4a5568;
+            display: inline-block;
+            background: #F0F2F5;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin: 2px;
+            color: #4B5563;
         }
+        
+        .analysis-block {
+            background: #FAFBFC;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-left: 4px solid #E8B944;
+        }
+        .analysis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .analysis-title {
+            font-weight: 700;
+            color: #1B2A4A;
+            font-size: 17px;
+        }
+        .analysis-avg {
+            background: #1B2A4A;
+            color: #E8B944;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .analysis-dynamics {
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.6;
+        }
+        .dynamics-up { background: #F0FDF4; border-left: 3px solid #16A34A; }
+        .dynamics-down { background: #FEF2F2; border-left: 3px solid #DC2626; }
+        .dynamics-stable { background: #F9FAFB; border-left: 3px solid #6B7280; }
+        .dynamics-first { background: #EFF6FF; border-left: 3px solid #2563EB; }
+        .analysis-scholarship {
+            padding: 14px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.6;
+        }
+        .scholarship-increased { background: #FEF3C7; border-left: 3px solid #D97706; }
+        .scholarship-regular { background: #F0FDF4; border-left: 3px solid #16A34A; }
+        .scholarship-none { background: #FEF2F2; border-left: 3px solid #DC2626; }
+        .scholarship-default { background: #F9FAFB; border-left: 3px solid #6B7280; }
+        .analysis-advice {
+            padding: 14px 18px;
+            border-radius: 6px;
+            background: #EFF6FF;
+            border-left: 3px solid #2563EB;
+            margin-top: 12px;
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.6;
+        }
+        
         @media (max-width: 768px) {
-            .header { flex-direction: column; text-align: center; }
+            .header { flex-direction: column; height: auto; padding: 15px; gap: 10px; }
+            .prediction-value { font-size: 52px; }
             .stats-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>🎓 НГТУ - Система прогнозирования успеваемости</h1>
+        <div class="header-left">
+            <div class="logo-icon">Н</div>
+            <h1>НГТУ НЭТИ <span>| Прогноз успеваемости</span></h1>
+        </div>
         <div class="user-info">
-            <span class="user-name">👤 <%= user.full_name || user.username %></span>
+            <span>👤 <%= user.full_name || user.username %></span>
             <% if (user.group_name && user.group_name !== 'null') { %>
-                <span class="user-group">📚 Группа: <%= user.group_name %></span>
+                <span class="user-group"><%= user.group_name %></span>
             <% } %>
             <a href="/logout" class="logout-btn">Выйти</a>
         </div>
@@ -214,56 +301,85 @@
         </div>
         
         <div class="prediction-card">
-            <h2>🎯 Прогноз рейтинга на следующий семестр</h2>
-            <div class="prediction-value">
-                <%= prediction %> / 100
-            </div>
-            <div>
-                📊 Текущий средний балл: <strong><%= overallAvg %></strong> / 100
+            <h2>Прогноз рейтинга на следующий семестр</h2>
+            <div class="prediction-value"><%= prediction %></div>
+            <div class="prediction-label">
+                Текущий средний балл: <strong><%= overallAvg %></strong> / 100
             </div>
         </div>
         
         <div class="stats-grid">
             <div class="card">
                 <h3>📚 Рейтинг по дисциплинам</h3>
-                <% if (subjectStats.length > 0) { %>
-                    <% subjectStats.forEach(subject => { 
-                        let scoreClass = '';
-                        if (subject.avg_score >= 90) scoreClass = 'score-excellent';
-                        else if (subject.avg_score >= 75) scoreClass = 'score-good';
-                        else if (subject.avg_score >= 60) scoreClass = 'score-average';
-                        else scoreClass = 'score-bad';
-                    %>
-                        <div class="subject-item">
-                            <span class="subject-name"><%= subject.subject_name %></span>
-                            <span class="subject-score <%= scoreClass %>">
-                                <%= Math.round(subject.avg_score) %> баллов
-                            </span>
+                <% if (subjectStatsGrouped && subjectStatsGrouped.length > 0) { %>
+                    <% subjectStatsGrouped.forEach(sem => { %>
+                        <div style="margin-bottom: 28px;">
+                            <div class="subject-semester-title">
+                                📖 <%= sem.semester %> семестр, <%= sem.year %> год
+                            </div>
+                            <% sem.subjects.forEach(subject => { 
+                                let scoreClass = '';
+                                if (subject.avg_score >= 90) scoreClass = 'score-excellent';
+                                else if (subject.avg_score >= 75) scoreClass = 'score-good';
+                                else if (subject.avg_score >= 60) scoreClass = 'score-average';
+                                else scoreClass = 'score-bad';
+                            %>
+                                <div class="subject-item">
+                                    <span class="subject-name"><%= subject.subject_name %></span>
+                                    <span class="subject-score <%= scoreClass %>">
+                                        <%= Math.round(subject.avg_score) %>
+                                    </span>
+                                </div>
+                            <% }) %>
                         </div>
                     <% }) %>
                 <% } else { %>
-                    <p style="color: #888; text-align: center;">Нет данных о дисциплинах</p>
+                    <p style="color: #9CA3AF; text-align: center; padding: 20px;">Нет данных</p>
                 <% } %>
             </div>
             
             <div class="card">
-                <h3>💡 Персональные рекомендации</h3>
-                <% if (recommendations && recommendations.length > 0) { %>
-                    <% recommendations.forEach(rec => { %>
-                        <div class="recommendation <%= rec.type.split(' ')[0] %>">
-                            <div class="recommendation-title"><%= rec.title %></div>
-                            <% if (rec.subjects && rec.subjects.length > 0) { %>
-                                <ul style="margin: 10px 0 10px 20px;">
-                                    <% rec.subjects.forEach(subj => { %>
-                                        <li><strong><%= subj.subject_name %></strong> (средний балл: <%= Math.round(subj.avg_score) %>)</li>
-                                    <% }) %>
-                                </ul>
+                <h3>💡 Анализ успеваемости по семестрам</h3>
+                <% if (semesterAnalysis && semesterAnalysis.length > 0) { %>
+                    <% semesterAnalysis.forEach(sem => { %>
+                        <div class="analysis-block">
+                            <div class="analysis-header">
+                                <div class="analysis-title">
+                                    📖 <%= sem.semester %> семестр, <%= sem.year %> год
+                                </div>
+                                <div class="analysis-avg">
+                                    <%= sem.avg %> / 100
+                                </div>
+                            </div>
+                            
+                            <% if (sem.dynamics) { %>
+                                <div class="analysis-dynamics dynamics-<%= sem.dynamics.type %>">
+                                    <%= sem.dynamics.message %>
+                                </div>
                             <% } %>
-                            <div style="color: #555; margin-top: 10px;"><%= rec.advice %></div>
+                            
+                            <% 
+                                var sch = sem.scholarship;
+                                var schClass = 'scholarship-default';
+                                if (sch.status === 'increased') schClass = 'scholarship-increased';
+                                else if (sch.status === 'regular') schClass = 'scholarship-regular';
+                                else if (sch.status === 'none') schClass = 'scholarship-none';
+                            %>
+                            <div class="analysis-scholarship <%= schClass %>">
+                                <strong style="color: #1B2A4A;">💰 Стипендия:</strong>
+                                <%= sch.message %>
+                            </div>
+                            
+                            <% if (sem.advice) { %>
+                                <div class="analysis-advice">
+                                    <strong style="color: #1B2A4A;">💡 Совет:</strong>
+                                    <%= sem.advice %>
+                                </div>
+                            <% } %>
                         </div>
                     <% }) %>
                 <% } else { %>
-                    <p style="color: #888; text-align: center;">Нет рекомендаций</p>
+                    <p style="color: #9CA3AF; text-align: center; padding: 20px;">Нет данных для анализа</p>
                 <% } %>
             </div>
         </div>
@@ -271,7 +387,7 @@
         <a href="/add-session" class="add-btn">➕ Добавить результаты сессии</a>
         
         <div class="sessions-table">
-            <h3 style="padding: 20px;">📋 История сессий</h3>
+            <h3 style="padding: 20px; color: #1B2A4A;">📋 История сессий</h3>
             <table>
                 <thead>
                     <tr>
@@ -279,7 +395,7 @@
                         <th>Год</th>
                         <th>Дисциплины и оценки</th>
                         <th>Ср. балл</th>
-                        <th>Действия</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -291,13 +407,11 @@
                                 <td><%= session.semester %> сем.</td>
                                 <td><%= session.year %></td>
                                 <td>
-                                    <div class="discipline-list">
-                                        <% session.grades.forEach(grade => { %>
-                                            <span class="discipline-badge">
-                                                <%= grade.subject %>: <%= grade.score %>
-                                            </span>
-                                        <% }) %>
-                                    </div>
+                                    <% session.grades.forEach(grade => { %>
+                                        <span class="discipline-badge">
+                                            <%= grade.subject %>: <strong><%= grade.score %></strong>
+                                        </span>
+                                    <% }) %>
                                 </td>
                                 <td><strong><%= avgScore %></strong></td>
                                 <td>
@@ -309,9 +423,7 @@
                             </tr>
                         <% }) %>
                     <% } else { %>
-                        <tr>
-                            <td colspan="5" style="text-align:center; padding:40px;">Нет данных о сессиях</td>
-                        </tr>
+                        <tr><td colspan="5" style="text-align:center; padding:40px; color: #9CA3AF;">Нет данных о сессиях</td></tr>
                     <% } %>
                 </tbody>
             </table>
